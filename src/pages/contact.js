@@ -1,23 +1,24 @@
 import React from "react";
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
+import { socialLinks } from "../config";
 
 const contactPageComponents = {
   communityButton: [
     {
-      href: "https://community.openstreetmap.org/c/communities/tw/42",
+      href: socialLinks.forum,
       title: "OpenStreetMap Community",
     },
     {
-      href: "https://www.facebook.com/groups/OpenStreetMap.TW/",
+      href: socialLinks.facebookGroup,
       title: "Facebook Group",
     },
-    { href: "https://m.me/openstreetmaptaiwan", title: "Messenger" },
+    { href: socialLinks.messenger, title: "Messenger" },
     {
-      href: "https://t.me/joinchat/Aqu2IgnTuIidMfREdNmomQ/",
+      href: socialLinks.telegram,
       title: "Telegram",
     },
-    { href: "https://osm-tw.signup.team/", title: "Slack" },
+    { href: socialLinks.slack, title: "Slack" },
   ],
 };
 

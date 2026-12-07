@@ -1,3 +1,5 @@
+import { socialLinks } from "../config";
+
 const uriComponents = {
   learnMore: "了解更多",
   headerLink: [
@@ -82,32 +84,37 @@ const uriComponents = {
     ],
     communityLinks: [
       {
-        path: "https://community.openstreetmap.org/c/communities/tw/42",
+        path: socialLinks.forum,
         title: "OpenStreetMap Community\n社群討論板",
         isExternal: true,
       },
       {
-        path: "https://github.com/OsmHackTW/",
+        path: socialLinks.github,
         title: "GitHub",
         isExternal: true,
       },
       {
-        path: "https://www.facebook.com/openstreetmaptaiwan/",
+        path: socialLinks.facebook,
         title: "facebook",
         isExternal: true,
       },
       {
-        path: "https://t.me/joinchat/Aqu2IgnTuIidMfREdNmomQ/",
+        path: socialLinks.mastodon,
+        title: "mastodon",
+        isExternal: true,
+      },
+      {
+        path: socialLinks.telegram,
         title: "telegram",
         isExternal: true,
       },
       {
-        path: "https://hackmd.io/@osm-tw",
+        path: socialLinks.hackmd,
         title: "HackMD 協作筆記",
         isExternal: true,
       },
       {
-        path: "https://lists.openstreetmap.org/listinfo/talk-tw",
+        path: socialLinks.mailingList,
         title: "郵件論壇 Mailing List",
         isExternal: true,
       },

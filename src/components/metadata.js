@@ -1,18 +1,20 @@
 import React from "react";
+import PropTypes from "prop-types";
 import Head from "next/head";
-import config from "../config";
+import { useRouter } from "next/router";
+import config, { socialLinks, socialHandles } from "../config";
 
-// eslint-disable-next-line react/prop-types
-export default function PageMeta({ title, description }) {
+export default function PageMeta({ title, description, keywords }) {
   const {
     title: siteTitle,
     siteUrl,
-    social,
+    sameAs,
     description: siteDescription,
     author,
     og,
   } = config;
-  const socialLinks = Object.values(social);
+  // This page's own URL (query and hash dropped), so pages aren't marked as copies of the homepage
+  const pageUrl = `${siteUrl}${useRouter().asPath.split(/[?#]/)[0]}`;
 
   return (
     <Head>
@@ -20,12 +22,13 @@ export default function PageMeta({ title, description }) {
       {/* <!-- Basic Meta Tags --> */}
       <meta name="description" content={description ?? siteDescription} />
       <meta name="author" content={author.name} />
+      {keywords ? <meta name="keywords" content={keywords.join(", ")} /> : null}
       <meta name="theme-color" content="#4f7942" />
       <meta name="format-detection" content="telephone=no" />
       {/* <!-- Open Graph / Facebook --> */}
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content={siteTitle} />
-      <meta property="og:url" content={siteUrl} />
+      <meta property="og:url" content={pageUrl} />
       <meta property="og:title" content={title} />
       <meta
         property="og:description"
@@ -42,9 +45,7 @@ export default function PageMeta({ title, description }) {
       />
       {/* <!-- Twitter Card --> */}
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@osmtw" />
-      <meta name="twitter:creator" content="@osmtw" />
-      <meta name="twitter:url" content={siteUrl} />
+      <meta name="twitter:url" content={pageUrl} />
       <meta name="twitter:title" content={title} />
       <meta
         name="twitter:description"
@@ -55,8 +56,11 @@ export default function PageMeta({ title, description }) {
         name="twitter:image:alt"
         content={`${siteTitle} - ${author.summary}`}
       />
+      {/* <!-- Mastodon: author credit on link previews, and rel="me" so the profile can verify the site --> */}
+      <meta name="fediverse:creator" content={socialHandles.mastodon} />
+      <link rel="me" href={socialLinks.mastodon} />
       {/* <!-- Canonical URL --> */}
-      <link rel="canonical" href={siteUrl} />
+      <link rel="canonical" href={pageUrl} />
       {/* <!-- JSON-LD Structured Data --> */}
       <script
         type="application/ld+json"
@@ -79,7 +83,7 @@ export default function PageMeta({ title, description }) {
                 height: 523,
               },
             },
-            sameAs: socialLinks,
+            sameAs,
           }),
         }}
       />
@@ -94,10 +98,16 @@ export default function PageMeta({ title, description }) {
             logo: og.image,
             description: author.description,
             foundingDate: "2010",
-            sameAs: socialLinks,
+            sameAs,
           }),
         }}
       />
     </Head>
   );
 }
+
+PageMeta.propTypes = {
+  title: PropTypes.string,
+  description: PropTypes.string,
+  keywords: PropTypes.arrayOf(PropTypes.string),
+};

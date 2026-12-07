@@ -4,6 +4,7 @@ import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
 import AnchorBar from "../components/anchorBar";
 import { ExtLinkIcon } from "../components/util";
+import { socialLinks } from "../config";
 
 const FaqList = [
   {
@@ -75,8 +76,7 @@ const FaqList = [
       },
       {
         question: "我們機構想使用 OSM，但很多點位精準度不足，怎麼改善？",
-        answer:
-          "歡迎直接登入編輯！如果還不熟悉 OSM 編輯器，可以到 Facebook 社團「OpenStreetMap 台灣」發問，社群夥伴很樂意協助你上手。https://www.facebook.com/groups/468945293170945/",
+        answer: `歡迎直接登入編輯！如果還不熟悉 OSM 編輯器，可以到 Facebook 社團「OpenStreetMap 台灣」發問，社群夥伴很樂意協助你上手。${socialLinks.facebookGroup}`,
       },
       {
         question: "我是店家，網路上的店家資訊有誤，可以請你們幫忙更正嗎？",
@@ -143,8 +143,7 @@ const FaqList = [
     faqs: [
       {
         question: "台灣 OSM 社群在哪裡交流？有 Matrix 嗎？",
-        answer:
-          "目前主要活躍的平台有：Telegram 群組（最即時）、Facebook 社團 https://www.facebook.com/groups/468945293170945/、郵件論壇（偶爾使用），以及 OSMF 官方論壇 https://community.openstreetmap.org/。曾經有 Matrix 房間，但使用率很低，現在已沒有在維護了。",
+        answer: `目前主要活躍的平台有：Telegram 群組（最即時）、Facebook 社團 ${socialLinks.facebookGroup}、郵件論壇（偶爾使用），以及 OSMF 官方論壇 https://community.openstreetmap.org/。曾經有 Matrix 房間，但使用率很低，現在已沒有在維護了。`,
       },
       {
         question: "有問題或想貢獻，怎麼聯絡台灣社群？",
@@ -153,13 +152,11 @@ const FaqList = [
       },
       {
         question: "我想參加社群活動，有人數限制嗎？要怎麼報名？",
-        answer:
-          "近期活動都列在 https://osm.tw/events （資料來自 OSMCal），每場的報名方式、需要填的資料寫在該活動的頁面上；也可以留意 Facebook 粉絲專頁的活動公告 https://www.facebook.com/openstreetmaptaiwan/ ，或直接問社群夥伴。人數上限依場地而定；如果是學校或團體一次帶多人參加，建議請先與主辦方或社群取得聯繫，方便安排座位與交流。",
+        answer: `近期活動都列在 https://osm.tw/events （資料來自 OSMCal），每場的報名方式、需要填的資料寫在該活動的頁面上；也可以留意 Facebook 粉絲專頁的活動公告 ${socialLinks.facebook} ，或直接問社群夥伴。人數上限依場地而定；如果是學校或團體一次帶多人參加，建議請先與主辦方或社群取得聯繫，方便安排座位與交流。`,
       },
       {
         question: "可以在社群活動上宣傳我們的活動或競賽嗎？",
-        answer:
-          "社群活動以 OpenStreetMap 與開放資料為主題。如果你的活動和地圖、開放資料相關，歡迎事先到 Telegram 群組或社群討論板 https://community.openstreetmap.org/c/communities/tw/42 說明內容，由當次主辦人決定是否安排分享時間。請盡量提早聯絡，臨時詢問不一定排得進去。",
+        answer: `社群活動以 OpenStreetMap 與開放資料為主題。如果你的活動和地圖、開放資料相關，歡迎事先到 Telegram 群組或社群討論板 ${socialLinks.forum} 說明內容，由當次主辦人決定是否安排分享時間。請盡量提早聯絡，臨時詢問不一定排得進去。`,
       },
       {
         question: "我的 OSM 帳號被封鎖了，該怎麼辦？",

@@ -2,12 +2,13 @@ import React from "react";
 import PropTypes from "prop-types";
 import Link from "next/link";
 import HeaderAligned from "./headerAligned";
+import { socialLinks } from "../config";
 
 const communityLinks = [
   { label: "聯絡我們", href: "/contact" },
   {
     label: "社群討論板",
-    href: "https://community.openstreetmap.org/c/communities/tw/42",
+    href: socialLinks.forum,
   },
   { label: "近期活動", href: "/events" },
 ];
