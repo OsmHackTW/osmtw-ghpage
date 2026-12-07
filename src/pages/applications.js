@@ -13,13 +13,22 @@ const ToolCard = ({ href, name, provider, description, platform }) => (
     target="_blank"
     rel="noreferrer noopener"
   >
-    <div className="font-semibold text-xl text--warabi">{name} <ExtLinkIcon /></div>
-    <div className="text-base text-warabi-800 dark:text-neutral-400 mt-1">{provider}</div>
-    <div className="text-sm text-slate-600 dark:text-neutral-400 mt-1">{description}</div>
+    <div className="font-semibold text-xl text--warabi">
+      {name} <ExtLinkIcon />
+    </div>
+    <div className="text-base text-warabi-800 dark:text-neutral-400 mt-1">
+      {provider}
+    </div>
+    <div className="text-sm text-slate-600 dark:text-neutral-400 mt-1">
+      {description}
+    </div>
     {platform?.length > 0 && (
       <div className="flex flex-wrap gap-1 mt-3">
         {platform.map((p) => (
-          <span key={p} className="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-neutral-900 text-slate-600 dark:text-neutral-300">
+          <span
+            key={p}
+            className="px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-neutral-900 text-slate-600 dark:text-neutral-300"
+          >
             {p}
           </span>
         ))}
@@ -44,15 +53,15 @@ ToolCard.defaultProps = {
 
 const listOfApps = [
   {
-    "title": "OpenStreetMap 相關軟體與工具",
-    "key": "whentouse",
-    "sections": [
+    title: "OpenStreetMap 相關軟體與工具",
+    key: "whentouse",
+    sections: [
       {
-        "subtitle": "應用程式",
-        "groups": [
+        subtitle: "應用程式",
+        groups: [
           {
-            "subgroup": "地圖及導航",
-            "items": [
+            subgroup: "地圖及導航",
+            items: [
               "osmand",
               "comaps",
               "organic-maps",
@@ -67,43 +76,38 @@ const listOfApps = [
               "opentopomap",
               "cyclosm",
               "openrailwaymap",
-              "transitous"
-            ]
+              "transitous",
+            ],
           },
           {
-            "subgroup": "應用服務",
-            "items": [
+            subgroup: "應用服務",
+            items: [
               "cwa-typhoon",
               "ncdr-3d-hazard",
               "yushan-hiking",
               "tbn",
               "leju-price-map",
-              "trfc"
-            ]
+              "trfc",
+            ],
           },
           {
-            "subgroup": "戶外運動",
-            "items": [
+            subgroup: "戶外運動",
+            items: [
               "rudymap",
               "komoot",
               "waymarked-trails",
               "brouter",
               "openandromaps",
-              "hiking-biji"
-            ]
+              "hiking-biji",
+            ],
           },
           {
-            "subgroup": "軌跡記錄",
-            "items": [
-              "osmtracker",
-              "gpslogger",
-              "opentracks",
-              "gpx-tracker"
-            ]
+            subgroup: "軌跡記錄",
+            items: ["osmtracker", "gpslogger", "opentracks", "gpx-tracker"],
           },
           {
-            "subgroup": "圖資貢獻",
-            "items": [
+            subgroup: "圖資貢獻",
+            items: [
               "every-door",
               "streetcomplete",
               "josm",
@@ -113,63 +117,51 @@ const listOfApps = [
               "panoramax-tw",
               "osmcha",
               "osmose",
-              "taginfo"
-            ]
-          }
-        ]
+              "taginfo",
+            ],
+          },
+        ],
       },
       {
-        "subtitle": "開發者工具",
-        "groups": [
+        subtitle: "開發者工具",
+        groups: [
           {
-            "subgroup": "資料查詢與處理",
-            "items": [
+            subgroup: "資料查詢與處理",
+            items: [
               "nominatim",
               "overpass-turbo",
               "osmium-tool",
               "postgis",
-              "geofabrik"
-            ]
+              "geofabrik",
+            ],
           },
           {
-            "subgroup": "圖磚服務",
-            "items": [
-              "openmaptiles",
-              "pmtiles"
-            ]
+            subgroup: "圖磚服務",
+            items: ["openmaptiles", "pmtiles"],
           },
           {
-            "subgroup": "路線規劃",
-            "items": [
-              "osrm",
-              "valhalla",
-              "graphhopper",
-              "opentripplanner"
-            ]
+            subgroup: "路線規劃",
+            items: ["osrm", "valhalla", "graphhopper", "opentripplanner"],
           },
           {
-            "subgroup": "JavaScript",
-            "items": [
-              "leaflet",
-              "openlayers",
-              "maplibre"
-            ]
+            subgroup: "JavaScript",
+            items: ["leaflet", "openlayers", "maplibre"],
           },
           {
-            "subgroup": "Python",
-            "items": [
+            subgroup: "Python",
+            items: [
               "osmnx",
               "prettymapp",
               "overpass-wrapper",
               "osmapi",
-              "python-mapnik"
-            ]
-          }
-        ]
-      }
-    ]
-  }
-]
+              "python-mapnik",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+];
 
 const AboutPage = () => (
   <Layout>
@@ -180,7 +172,11 @@ const AboutPage = () => (
     <section className="antialiased text-slate-900 dark:text-neutral-200 py-12 md:py-20">
       <div className="w-full max-w-5xl mx-auto px-6 sm:px-10">
         {listOfApps.map((paragraph) => (
-          <div className="mb-16 md:mb-24 scroll-mt-20" id={paragraph.key} key={paragraph.key}>
+          <div
+            className="mb-16 md:mb-24 scroll-mt-20"
+            id={paragraph.key}
+            key={paragraph.key}
+          >
             <div className="flex items-start gap-4 mb-8">
               <h2 className="font-bold text-2xl md:text-3xl lg:text-4xl leading-snug text-slate-800 dark:text-neutral-100">
                 {paragraph.title}
@@ -190,9 +186,7 @@ const AboutPage = () => (
             <div className="space-y-10">
               {paragraph.sections.map((section) => (
                 <div key={section.subtitle}>
-                  <h4 className="section-subtitle">
-                    {section.subtitle}
-                  </h4>
+                  <h4 className="section-subtitle">{section.subtitle}</h4>
                   {section.items && (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       {section.items.map((id) => (
@@ -200,24 +194,41 @@ const AboutPage = () => (
                       ))}
                     </div>
                   )}
-                  {section.groups && section.groups.map((group) => (
-                    <div key={group.subgroup ?? "_top"} className="mb-2">
-                      {group.subgroup && (
-                        <h5 className="subgroup-badge">
-                          {group.subgroup}
-                        </h5>
-                      )}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                        {group.items.map((id) => (
-                          <ToolCard key={id} {...apps[id]} />
-                        ))}
+                  {section.groups &&
+                    section.groups.map((group) => (
+                      <div key={group.subgroup ?? "_top"} className="mb-2">
+                        {group.subgroup && (
+                          <h5 className="subgroup-badge">{group.subgroup}</h5>
+                        )}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                          {group.items.map((id) => (
+                            <ToolCard key={id} {...apps[id]} />
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
                 </div>
               ))}
               <p className="text-sm text-slate-600 dark:text-neutral-400">
-                更多請瀏覽：<a href="https://osm-apps.org/" className="text--warabi" target="_blank" rel="noreferrer noopener">OSM App Catalog</a><ExtLinkIcon />及<a href="https://github.com/osmlab/awesome-openstreetmap" className="text--warabi" target="_blank" rel="noreferrer noopener">osmlab/awesome-openstreetmap</a><ExtLinkIcon />
+                更多請瀏覽：
+                <a
+                  href="https://osm-apps.org/"
+                  className="text--warabi"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  OSM App Catalog
+                </a>
+                <ExtLinkIcon />及
+                <a
+                  href="https://github.com/osmlab/awesome-openstreetmap"
+                  className="text--warabi"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  osmlab/awesome-openstreetmap
+                </a>
+                <ExtLinkIcon />
               </p>
             </div>
           </div>

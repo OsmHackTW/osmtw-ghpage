@@ -1,5 +1,5 @@
 import React from "react";
-import Link from 'next/link'
+import Link from "next/link";
 import { uriComponents } from "../navData";
 import { ExtLinkIcon } from "../util";
 
@@ -47,13 +47,16 @@ function Footer() {
 
         <div className="p-5 w-full md:w-2/3 m-auto text-neutral-200 flex flex-wrap justify-left">
           {uriComponents.footerSection.map((section) => (
-            <div className="p-2 w-full my-4 md:w-1/3 md:my-0" key={section.title}>
+            <div
+              className="p-2 w-full my-4 md:w-1/3 md:my-0"
+              key={section.title}
+            >
               <div className="text-xs uppercase underline tracking-widest text-neutral-100 font-medium mb-4">
                 {section.title}
               </div>
-              {(uriComponents.footerLink[section.list]).map((link) => (
+              {uriComponents.footerLink[section.list].map((link) => (
                 <React.Fragment key={link.title}>
-                  {link.isExternal === true ?
+                  {link.isExternal === true ? (
                     <a
                       className="my-3 block whitespace-pre-wrap text-neutral-200 hover:text-neutral-100 text-sm font-medium duration-700"
                       href={link.path}
@@ -63,17 +66,17 @@ function Footer() {
                       {link.title}
                       <ExtLinkIcon />
                     </a>
-                    :
+                  ) : (
                     <Link
                       className="my-2 block text-neutral-200 hover:text-neutral-100 text-sm font-medium duration-700"
                       href={link.path}
                     >
                       {link.title}
                     </Link>
-                  }
+                  )}
                 </React.Fragment>
               ))}
-              {section.title === "法律事項 Legal Stuff" ?
+              {section.title === "法律事項 Legal Stuff" ? (
                 <a
                   className="my-8 block text-neutral-200 hover:text-neutral-100 text-xs font-medium duration-700"
                   href="https://www.openstreetmap.org/copyright/zh-TW"
@@ -87,7 +90,8 @@ function Footer() {
                     </div>
                     <ExtLinkIcon />
                   </div>
-                </a> : null}
+                </a>
+              ) : null}
             </div>
           ))}
         </div>

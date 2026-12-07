@@ -22,8 +22,20 @@ function BackToTop() {
       className="fixed bottom-6 right-6 z-50 p-3 rounded-full bg-warabi-500 text-white shadow-lg hover:bg-warabi-600 transition-colors"
       aria-label="Back to top"
     >
-      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="h-5 w-5" aria-hidden="true">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={2}
+        stroke="currentColor"
+        className="h-5 w-5"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M4.5 15.75l7.5-7.5 7.5 7.5"
+        />
       </svg>
     </button>
   );
@@ -42,7 +54,9 @@ function Layout({ children }) {
         <link rel="manifest" href="/assets/manifest/manifest.json" />
       </Header>
 
-      <main id="main-content" className="flex-1 w-full">{children}</main>
+      <main id="main-content" className="flex-1 w-full">
+        {children}
+      </main>
 
       <Footer />
       <BackToTop />

@@ -54,7 +54,8 @@ const articles = [
         href: "https://tools.google.com/dlpage/gaoptout?hl=zh-tw",
       },
     ],
-  },{
+  },
+  {
     section: "附二、Cloudflare Browser Insights",
     paragraphs: [
       {
@@ -73,15 +74,25 @@ const PrivacyPage = () => (
     />
     <section className="legal-page-section">
       <div className="w-full xl:w-8/12 mx-auto px-4 sm:px-8 pb-16">
-        <LegalPageTitle zh="隱私權聲明" en="Privacy Statement" lastModified={lastModified} />
+        <LegalPageTitle
+          zh="隱私權聲明"
+          en="Privacy Statement"
+          lastModified={lastModified}
+        />
         <div className="legal-card mb-4">
           <div className="px-4 py-5 sm:px-6">
             <h3 className="flex flex-col text-lg md:text-xl leading-6 font-medium text-slate-900 dark:text-neutral-200">
-              <span className="py-1">我們非常重視您的個人隱私，在使用本網站服務時，敬請詳閲本隱私權聲明，</span>
-              <span className="py-1">了解我們如何蒐集、處理及運用您所提供的個人資料，以及如何保護你的資料安全：</span>
+              <span className="py-1">
+                我們非常重視您的個人隱私，在使用本網站服務時，敬請詳閲本隱私權聲明，
+              </span>
+              <span className="py-1">
+                了解我們如何蒐集、處理及運用您所提供的個人資料，以及如何保護你的資料安全：
+              </span>
             </h3>
             <h5 className="mt-1 max-w-2xl text-sm text-slate-600 dark:text-neutral-200">
-              Your privacy is our highest priority, please refer our privacy policy for more details on how we collect, process and protect personal information you have provided.
+              Your privacy is our highest priority, please refer our privacy
+              policy for more details on how we collect, process and protect
+              personal information you have provided.
             </h5>
           </div>
         </div>
@@ -94,28 +105,37 @@ const PrivacyPage = () => (
                 </h3>
               </div>
               <div className="px-4 py-4 sm:px-6 text-sm text-slate-700 dark:text-neutral-300">
-                {article.paragraphs
-                  ? article.paragraphs.map((p, j) => (
+                {article.paragraphs ? (
+                  article.paragraphs.map((p, j) => (
                     <p key={j} className={j > 0 ? "mt-4" : ""}>
                       {p.text}
-                      <a className="text--warabi break-all" href={p.href} target="_blank" rel="noopener noreferrer">
+                      <a
+                        className="text--warabi break-all"
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         {p.href}
                       </a>
                     </p>
                   ))
-                  : <>
+                ) : (
+                  <>
                     {article.text}
                     {article.items && (
                       <ul className="border border-slate-200 mt-4 rounded-md divide-y divide-slate-200">
                         {article.items.map((item) => (
-                          <li key={item} className="pl-3 pr-4 py-3 flex items-center justify-between text-sm">
+                          <li
+                            key={item}
+                            className="pl-3 pr-4 py-3 flex items-center justify-between text-sm"
+                          >
                             {item}
                           </li>
                         ))}
                       </ul>
                     )}
                   </>
-                }
+                )}
               </div>
             </div>
           ))}

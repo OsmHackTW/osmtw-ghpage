@@ -13,7 +13,10 @@ export default function Redirect({ to }) {
         <meta name="robots" content="noindex" />
       </Head>
       <p className="p-8">
-        此頁已移至 This page has moved to <a href={to} className="link--warabi">{to}</a>
+        此頁已移至 This page has moved to{" "}
+        <a href={to} className="link--warabi">
+          {to}
+        </a>
       </p>
     </>
   );

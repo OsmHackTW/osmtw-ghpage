@@ -2,24 +2,28 @@ const landingPageComponents = {
   feature: [
     {
       heading: "廣獲採用",
-      description: " OSM 圖資廣獲包括 Amazon、Apple、BBC、facebook、Garmin、Uber、精靈寶可夢GO、中華郵政、法國航空、劍橋大學、維基百科等具領導地位的組織採用，在不同領域當中都深受歡迎。",
+      description:
+        " OSM 圖資廣獲包括 Amazon、Apple、BBC、facebook、Garmin、Uber、精靈寶可夢GO、中華郵政、法國航空、劍橋大學、維基百科等具領導地位的組織採用，在不同領域當中都深受歡迎。",
       svgPath:
         "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z",
     },
     {
       heading: "開放開源",
-      description: "OSM 是一個「屬於大家的地圖」，任何人都可以參與製圖，且自由與免費地使用地圖，開放的授權與格式更可以讓使用者自由地去延伸、應用 OSM 圖資。",
+      description:
+        "OSM 是一個「屬於大家的地圖」，任何人都可以參與製圖，且自由與免費地使用地圖，開放的授權與格式更可以讓使用者自由地去延伸、應用 OSM 圖資。",
       svgPath:
         "M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4",
     },
     {
       heading: "在地智識",
-      description: "全球每日有超過100萬名的圖客對 OSM 地理圖資作出編輯貢獻，並貢獻超過40億的資料點 (node)，OSM 儼然成為大家生活中不可或缺的一環。",
+      description:
+        "全球每日有超過100萬名的圖客對 OSM 地理圖資作出編輯貢獻，並貢獻超過40億的資料點 (node)，OSM 儼然成為大家生活中不可或缺的一環。",
       svgPath: "M13 10V3L4 14h7v7l9-11h-7z",
     },
     {
       heading: "社群導向",
-      description: "正如同維基百科保有每次編輯的記錄備査，OSM 也有複査機制供貢獻者巡査編輯記錄，確保圖資能夠正確繪製，讓地圖使用者能獲得並使用詳實的地圖。",
+      description:
+        "正如同維基百科保有每次編輯的記錄備査，OSM 也有複査機制供貢獻者巡査編輯記錄，確保圖資能夠正確繪製，讓地圖使用者能獲得並使用詳實的地圖。",
       svgPath:
         "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z",
     },
@@ -29,7 +33,8 @@ const landingPageComponents = {
     {
       key: "general",
       role: "一般使用者",
-      description: "了解哪些採用 OSM 圖資的 App 適合日常使用，可以導航，也能搜尋商店景點。",
+      description:
+        "了解哪些採用 OSM 圖資的 App 適合日常使用，可以導航，也能搜尋商店景點。",
       route: "/qsg#general",
       svgPath:
         "M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122",
@@ -37,7 +42,8 @@ const landingPageComponents = {
     {
       key: "hikers",
       role: "健行者",
-      description: "了解哪些採用 OSM 圖資的 App 適合登山健行，沒有訊號也能導航、記錄軌跡。",
+      description:
+        "了解哪些採用 OSM 圖資的 App 適合登山健行，沒有訊號也能導航、記錄軌跡。",
       route: "/qsg#hikers",
       // mountain by Gabriele Malaspina (svgrepo 489052), public domain
       svgPath:
@@ -46,7 +52,8 @@ const landingPageComponents = {
     {
       key: "bikers",
       role: "騎行者",
-      description: "了解哪些採用 OSM 圖資的工具適合騎車，規劃路線時就能掌握爬坡路段與自行車道。",
+      description:
+        "了解哪些採用 OSM 圖資的工具適合騎車，規劃路線時就能掌握爬坡路段與自行車道。",
       route: "/qsg#bikers",
       // bicycle (regular) by Phosphor Icons, MIT; scaled 256 → 24
       svgPath:
@@ -57,7 +64,8 @@ const landingPageComponents = {
     {
       key: "transit",
       role: "交通迷",
-      description: "了解哪些採用 OSM 圖資的地圖適合查大眾運輸，火車、捷運、公車路線一次看完。",
+      description:
+        "了解哪些採用 OSM 圖資的地圖適合查大眾運輸，火車、捷運、公車路線一次看完。",
       route: "/qsg#transit",
       // train_2_line by MingCute (svgrepo 431334), Apache-2.0
       svgPath:
@@ -68,7 +76,8 @@ const landingPageComponents = {
     {
       key: "mapper",
       role: "新手圖客",
-      description: "了解 OSM 的點、線、關聯怎麼組成地圖，再跟著教學一步步動手編輯。",
+      description:
+        "了解 OSM 的點、線、關聯怎麼組成地圖，再跟著教學一步步動手編輯。",
       route: "/qsg#mapper",
       svgPath:
         "M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7",
@@ -76,7 +85,8 @@ const landingPageComponents = {
     {
       key: "developer",
       role: "開發者",
-      description: "了解如何以免費開放的 OSM 圖資，為專案加入地圖，告別 API 帳單。",
+      description:
+        "了解如何以免費開放的 OSM 圖資，為專案加入地圖，告別 API 帳單。",
       route: "/qsg#developer",
       svgPath:
         "M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",

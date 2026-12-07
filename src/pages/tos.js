@@ -7,7 +7,10 @@ const lastModified = "2021-12-22";
 
 const preamble = {
   zh: [
-    ["在", "使用網站服務前，請您務必仔細閱讀本條款及細則。當您進入本網站及使用其任何服務時，即代表您同意、接受並遵守以下之使用條款及細則（下稱此條款）。此條款為您與本網站共同訂立。"],
+    [
+      "在",
+      "使用網站服務前，請您務必仔細閱讀本條款及細則。當您進入本網站及使用其任何服務時，即代表您同意、接受並遵守以下之使用條款及細則（下稱此條款）。此條款為您與本網站共同訂立。",
+    ],
     "如您為第三方使用本網站服務，則您將代表第三方接受此條款及承擔責任。除非您明確發出聲明，否則您以任何形式使用本網站服務，包括發布新的產品或服務，均受此條款約束。",
     "如您不同意、接受或遵守此條款，您將無法使用本網站之任何服務。",
   ],
@@ -99,22 +102,32 @@ export default function TosPage() {
       />
       <section className="legal-page-section">
         <div className="w-full xl:w-8/12 mx-auto px-4 sm:px-8 pb-16">
-          <LegalPageTitle zh="服務約定條款及細則" en="Terms and Conditions" lastModified={lastModified} />
+          <LegalPageTitle
+            zh="服務約定條款及細則"
+            en="Terms and Conditions"
+            lastModified={lastModified}
+          />
           <div className="legal-card">
             <div className="px-4 py-5 sm:px-6">
               <h3 className="flex flex-col text-md md:text-xl leading-6 font-medium text-slate-900 dark:text-neutral-200">
                 {preamble.zh.map((text, i) => (
                   <span className="pb-2" key={i}>
-                    {Array.isArray(text)
-                      ? <><span className="md:text-4xl">{text[0]}</span>{text[1]}</>
-                      : text
-                    }
+                    {Array.isArray(text) ? (
+                      <>
+                        <span className="md:text-4xl">{text[0]}</span>
+                        {text[1]}
+                      </>
+                    ) : (
+                      text
+                    )}
                   </span>
                 ))}
               </h3>
               <h5 className="mt-1 max-w-5xl text-md text-slate-600 dark:text-neutral-200">
                 {preamble.en.map((text, i) => (
-                  <span className="pb-2 block" key={i}>{text}</span>
+                  <span className="pb-2 block" key={i}>
+                    {text}
+                  </span>
                 ))}
               </h5>
             </div>
@@ -127,20 +140,26 @@ export default function TosPage() {
                     term={
                       <div className="flex md:flex-col">
                         <span className="pb-1">{article.section.zh}</span>
-                        <span className="pb-1 px-2 md:px-0">{article.section.en}</span>
+                        <span className="pb-1 px-2 md:px-0">
+                          {article.section.en}
+                        </span>
                       </div>
                     }
                   >
                     <span className="pb-1">{article.text.zh}</span>
                     {article.items && (
                       <ul className="ml-4 list-disc text-xs pb-3 space-y-1">
-                        {article.items.zh.map((item) => <li key={item}>{item}</li>)}
+                        {article.items.zh.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
                       </ul>
                     )}
                     <span className="pb-1 mt-2 block">{article.text.en}</span>
                     {article.items && (
                       <ul className="ml-4 list-disc text-xs pb-1 space-y-1">
-                        {article.items.en.map((item) => <li key={item}>{item}</li>)}
+                        {article.items.en.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
                       </ul>
                     )}
                   </LegalArticleRow>

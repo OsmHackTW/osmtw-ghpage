@@ -2,10 +2,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import "../styles/global.css";
 
-const App = ({ Component, pageProps }) => (
-  <Component {...pageProps} />
-);
-
+const App = ({ Component, pageProps }) => <Component {...pageProps} />;
 
 App.propTypes = {
   Component: PropTypes.elementType.isRequired,

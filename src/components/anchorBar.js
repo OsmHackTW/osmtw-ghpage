@@ -24,6 +24,6 @@ export default function AnchorBar({ sections }) {
 
 AnchorBar.propTypes = {
   sections: PropTypes.arrayOf(
-    PropTypes.shape({ id: PropTypes.string, label: PropTypes.string })
+    PropTypes.shape({ id: PropTypes.string, label: PropTypes.string }),
   ).isRequired,
 };

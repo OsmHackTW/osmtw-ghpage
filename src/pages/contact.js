@@ -4,10 +4,19 @@ import PageMeta from "../components/metadata";
 
 const contactPageComponents = {
   communityButton: [
-    { href: "https://community.openstreetmap.org/c/communities/tw/42", title: "OpenStreetMap Community" },
-    { href: "https://www.facebook.com/groups/OpenStreetMap.TW/", title: "Facebook Group" },
+    {
+      href: "https://community.openstreetmap.org/c/communities/tw/42",
+      title: "OpenStreetMap Community",
+    },
+    {
+      href: "https://www.facebook.com/groups/OpenStreetMap.TW/",
+      title: "Facebook Group",
+    },
     { href: "https://m.me/openstreetmaptaiwan", title: "Messenger" },
-    { href: "https://t.me/joinchat/Aqu2IgnTuIidMfREdNmomQ/", title: "Telegram" },
+    {
+      href: "https://t.me/joinchat/Aqu2IgnTuIidMfREdNmomQ/",
+      title: "Telegram",
+    },
     { href: "https://osm-tw.signup.team/", title: "Slack" },
   ],
 };
@@ -31,9 +40,7 @@ const ContactPage = () => (
             <h1 className="my-3 text-3xl font-semibold text-slate-700 dark:text-neutral-200">
               聯絡我們 Contact Us
             </h1>
-            <h3 className="text--secondary">
-              您可透過以下渠道與社群交流：{" "}
-            </h3>
+            <h3 className="text--secondary">您可透過以下渠道與社群交流： </h3>
             <h3 className="text--secondary">
               Contact our community members via the following channels:
             </h3>
@@ -66,9 +73,7 @@ const ContactPage = () => (
               >
                 <div className="mb-6">
                   <label htmlFor="nom">
-                    <span className="form-label">
-                      姓名 Name
-                    </span>
+                    <span className="form-label">姓名 Name</span>
                     <input
                       type="text"
                       id="nom"
@@ -83,9 +88,7 @@ const ContactPage = () => (
                 </div>
                 <div className="mb-6">
                   <label htmlFor="courrier">
-                    <span className="form-label">
-                      Email地址 Email address
-                    </span>
+                    <span className="form-label">Email地址 Email address</span>
                     <input
                       placeholder="you@mail.com"
                       required
@@ -100,9 +103,7 @@ const ContactPage = () => (
                 </div>
                 <div className="mb-6">
                   <label htmlFor="sujet">
-                    <span className="form-label">
-                      主旨 Subject
-                    </span>
+                    <span className="form-label">主旨 Subject</span>
                     <input
                       type="text"
                       id="sujet"
@@ -116,9 +117,7 @@ const ContactPage = () => (
                 </div>
                 <div className="mb-6">
                   <label htmlFor="message">
-                    <span className="form-label">
-                      您的留言 Your message
-                    </span>
+                    <span className="form-label">您的留言 Your message</span>
                     <textarea
                       type="text"
                       id="msg"

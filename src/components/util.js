@@ -14,7 +14,9 @@ const ExtLinkIcon = () => (
   </svg>
 );
 
-const EnIcon = () => <span className="text-xs text-slate-600 dark:text-neutral-400">(英語)</span>;
+const EnIcon = () => (
+  <span className="text-xs text-slate-600 dark:text-neutral-400">(英語)</span>
+);
 
 const Accordion = ({ title, content }) => {
   const [isActive, setIsActive] = useState(false);
@@ -55,7 +57,10 @@ Pre.propTypes = {
 const MapAttribution = () => (
   <p className="absolute right-0 bottom-0 px-2 py-0.5 rounded-tl-md bg-white/85 text-xs text-slate-700 dark:bg-neutral-900/85 dark:text-neutral-300">
     地圖資料 ©{" "}
-    <a href="https://www.openstreetmap.org/copyright" className="text-aozora-800 underline dark:text-aozora-300">
+    <a
+      href="https://www.openstreetmap.org/copyright"
+      className="text-aozora-800 underline dark:text-aozora-300"
+    >
       OpenStreetMap 貢獻者
     </a>
   </p>
