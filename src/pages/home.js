@@ -1,9 +1,9 @@
 import * as React from "react";
-import Link from 'next/link';
+import Link from "next/link";
 import Layout from "../components/layouts/layout";
 import { uriComponents } from "../components/navData";
 import { landingPageComponents } from "../components/landingData";
-import { ExtLinkIcon } from "../components/util";
+import { ExtLinkIcon, MapAttribution } from "../components/util";
 
 import PageMeta from "../components/metadata";
 import CommunityStrip from "../components/communityStrip";
@@ -34,7 +34,7 @@ export default function Home() {
 
       {/* Hero */}
       <section className="flex-col-center">
-        <div className="relative w-full flex py-32 md:py-64 bg-cover bg-center bg-no-repeat object-fill bg-osmtw-landing-hero osmtw-osmcontributors--bottom-right">
+        <div className="relative w-full flex py-32 md:py-64 bg-cover bg-center bg-no-repeat object-fill bg-osmtw-landing-hero">
           <div className="w-full max-w-5xl mx-auto p-2">
             <div className="flex-1 text-center md:text-left bg-slate-100/25 mx-auto px-4 my-4 md:px-16 md:mr-8 lg:ml-16">
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-semibold text-slate-900 leading-none my-4 ">
@@ -52,6 +52,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
+          <MapAttribution />
         </div>
       </section>
 
@@ -81,31 +82,33 @@ export default function Home() {
               <div className="w-24 h-1 rounded-full bg-warabi-500 inline-flex" />
             </div>
             <div className="grid gap-8 row-gap-10 sm:grid-cols-2 lg:grid-cols-4">
-              {landingPageComponents.feature.map((link) => (
-                <React.Fragment key={link.heading}>
-                  <div className="max-w-md">
-                    <div className="flex items-center justify-center relative mx-auto w-32 h-32 md:w-24 md:h-24 mb-4 rounded-full bg-warabi-100 dark:bg-warabi-700">
-                      <svg
-                        className="w-24 h-24 md:w-16 md:h-16 text-warabi-700 dark:text-warabi-200"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      >
-                        <path d={link.SVGpath} />
-                      </svg>
+              {landingPageComponents.feature.map(
+                ({ heading, description, svgPath }) => (
+                  <React.Fragment key={heading}>
+                    <div className="max-w-md">
+                      <div className="flex items-center justify-center relative mx-auto w-32 h-32 md:w-24 md:h-24 mb-4 rounded-full bg-warabi-100 dark:bg-warabi-700">
+                        <svg
+                          className="w-24 h-24 md:w-16 md:h-16 text-warabi-700 dark:text-warabi-200"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                        >
+                          <path d={svgPath} />
+                        </svg>
+                      </div>
+                      <h6 className="mb-2 font-semibold text-center md:text-lg leading-5">
+                        {heading}
+                      </h6>
+                      <p className="mb-3 text-sm tracking-wide md:text-base gray-900">
+                        {description}
+                      </p>
                     </div>
-                    <h6 className="mb-2 font-semibold text-center md:text-lg leading-5">
-                      {link.heading}
-                    </h6>
-                    <p className="mb-3 text-sm tracking-wide md:text-base gray-900">
-                      {link.desc}
-                    </p>
-                  </div>
-                </React.Fragment>
-              ))}
+                  </React.Fragment>
+                ),
+              )}
             </div>
           </div>
         </div>
@@ -135,11 +138,8 @@ export default function Home() {
             <div className="lg:my-40 lg:max-w-xl">
               <p className="hidden gap-2 ml-2 py-4 md:flex">
                 {landingPageComponents.hashtag.map((hashtag) => (
-                  <React.Fragment
-                    key={hashtag}>
-                    <span
-                      className="px-3 py-px text-sm font-semibold tracking-wider text-warabi-50 uppercase rounded-full border-2 border-warabi-200 hover:border-white hover:text-white"
-                    >
+                  <React.Fragment key={hashtag}>
+                    <span className="px-3 py-px text-sm font-semibold tracking-wider text-warabi-50 uppercase rounded-full border-2 border-warabi-200 hover:border-white hover:text-white">
                       {`#${hashtag}`}
                     </span>
                   </React.Fragment>
@@ -232,7 +232,9 @@ export default function Home() {
                   探索更多地圖樣式
                   <ExtLinkIcon />
                 </a>
-                <span className="text-slate-600 dark:text-neutral-400 text-xs mx-1">(英語)</span>
+                <span className="text-slate-600 dark:text-neutral-400 text-xs mx-1">
+                  (英語)
+                </span>
                 <blockquote className="flex flex-col py-4 md:py-8 space-y-1 text--muted-xs">
                   <div>&copy; OpenStreetMap contributors.</div>
                   <div>
@@ -263,53 +265,63 @@ export default function Home() {
               </p>
             </div>
             <div className="flex flex-wrap -m-4">
-              {landingPageComponents.quickStartGuide.map((link) => (
-                <div className="p-4 md:w-1/3" key={link.route}>
-                  <div className="flex rounded-lg h-full shadow-lg bg-slate-100 p-8 flex-col">
-                    <div className="flex items-center mb-3">
-                      <div className="w-12 h-12 mr-3 inline-flex items-center justify-center rounded-full bg-warabi-100 text-warabi-700 shrink-0">
-                        <svg
-                          className="p-2"
-                          fill={link.filled ? "currentColor" : "none"}
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={link.strokeWidth ?? 2}
-                        >
-                          <path d={link.SVGpath} />
-                        </svg>
+              {landingPageComponents.quickStartGuide.map(
+                ({
+                  key,
+                  role,
+                  route,
+                  description,
+                  filled,
+                  strokeWidth,
+                  svgPath,
+                }) => (
+                  <div className="p-4 md:w-1/3" key={key}>
+                    <div className="flex rounded-lg h-full shadow-lg bg-slate-100 p-8 flex-col">
+                      <div className="flex items-center mb-3">
+                        <div className="w-12 h-12 mr-3 inline-flex items-center justify-center rounded-full bg-warabi-100 text-warabi-700 shrink-0">
+                          <svg
+                            className="p-2"
+                            fill={filled ? "currentColor" : "none"}
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={strokeWidth ?? 2}
+                          >
+                            <path d={svgPath} />
+                          </svg>
+                        </div>
+                        <h3 className="text-slate-900 text-xl title-font font-medium">
+                          我是
+                          {role}
+                        </h3>
                       </div>
-                      <h3 className="text-slate-900 text-xl title-font font-medium">
-                        我是
-                        {link.role}
-                      </h3>
-                    </div>
-                    <div className="grow">
-                      <p className="leading-relaxed text-normal">
-                        {link.desc}
-                      </p>
-                      <Link
-                        className="mt-3 text-warabi-600 hover:text-warabi-700 inline-flex items-center"
-                        href={link.route}
-                      >
-                        {learnMore}
-                        <svg
-                          className="w-4 h-4 ml-2"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="3"
+                      <div className="grow">
+                        <p className="leading-relaxed text-normal">
+                          {description}
+                        </p>
+                        <Link
+                          className="mt-3 text-warabi-600 hover:text-warabi-700 inline-flex items-center"
+                          href={route}
                         >
-                          <path d="M5 12h14M12 5l7 7-7 7" />
-                        </svg>
-                      </Link>
+                          {learnMore}
+                          <svg
+                            className="w-4 h-4 ml-2"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth="3"
+                          >
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                          </svg>
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ),
+              )}
             </div>
           </div>
         </div>

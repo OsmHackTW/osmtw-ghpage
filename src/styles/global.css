@@ -35,49 +35,50 @@ html {
 }
 
 .bg-osmtw-landing-hero {
-  background-image: url('/assets/images/hero-landing.png');
-  background: cover center;
+  background-image: image-set(url('/assets/images/landing-backdrop.webp') type('image/webp'), url('/assets/images/landing-backdrop.png') type('image/png'));
+  background-size: cover;
+  background-position: center center;
 }
 
-.osmtw-osmcontributors--bottom-left::before {
-  display: inline-block;
-  content: '© OpenStreetMap contributors';
-  color: #555;
-  font-size: 0.75rem;
-  font-weight: normal;
-  background: rgba(255, 255, 255, 0.65);
-  left: 0;
-  bottom: 0%;
-  padding: 2px;
-  position: absolute;
-  text-align: center;
+/* PageHero (src/components/pageHero.js): faded OSM map texture behind the title */
+.bg-osmtw-page-hero {
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.97) 0%, rgba(255, 255, 255, 0.9) 45%, rgba(255, 255, 255, 0.35) 100%),
+    var(--page-hero-image, image-set(url('/assets/images/landing-backdrop.webp') type('image/webp'), url('/assets/images/landing-backdrop.png') type('image/png')));
+  background-size: cover;
+  background-position: right center;
 }
 
-.osmtw-osmcontributors--bottom-right::before {
-  display: inline-block;
-  content: '© OpenStreetMap contributors';
-  color: #555;
-  font-size: 0.75rem;
-  font-weight: normal;
-  background: rgba(255, 255, 255, 0.65);
-  right: 0;
-  bottom: 0%;
-  padding: 2px;
-  position: absolute;
-  text-align: center;
+.dark .bg-osmtw-page-hero {
+  background-image:
+    linear-gradient(90deg, rgba(23, 23, 23, 0.97) 0%, rgba(23, 23, 23, 0.9) 45%, rgba(23, 23, 23, 0.55) 100%),
+    var(--page-hero-image, image-set(url('/assets/images/landing-backdrop.webp') type('image/webp'), url('/assets/images/landing-backdrop.png') type('image/png')));
 }
 
-.osmtw-osmcontributors--top-left::before {
-  display: inline-block;
-  content: '© OpenStreetMap contributors';
-  color: #555;
-  font-size: 0.75rem;
-  font-weight: normal;
-  background-color: rgba(255, 255, 255, 0.65);
-  position: absolute;
-  left: 0;
-  top: 0;
-  padding: 4px 8px;
+/* Events loading state (src/pages/events.js) */
+.osmtw-loading-pin { animation: osmtw-pin-drop 1.6s cubic-bezier(.3, .7, .4, 1) infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.osmtw-loading-shadow { animation: osmtw-pin-shadow 1.6s cubic-bezier(.3, .7, .4, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.osmtw-loading-ripple { animation: osmtw-ripple 1.6s ease-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.osmtw-loading-route { stroke-dasharray: 6 8; animation: osmtw-route 1.2s linear infinite; }
+
+.osmtw-skeleton {
+  background: linear-gradient(90deg, #eef2ea 0%, #f7f9f5 40%, #eef2ea 80%);
+  background-size: 200% 100%;
+  animation: osmtw-shimmer 1.4s ease-in-out infinite;
+}
+
+.dark .osmtw-skeleton {
+  background-image: linear-gradient(90deg, #404040 0%, #525252 40%, #404040 80%);
+}
+
+@keyframes osmtw-pin-drop { 0% { transform: translateY(-28px); } 35% { transform: translateY(0); } 45% { transform: translateY(-6px); } 55%, 100% { transform: translateY(0); } }
+@keyframes osmtw-pin-shadow { 0% { transform: scale(.4); opacity: .2; } 35%, 100% { transform: scale(1); opacity: .35; } }
+@keyframes osmtw-ripple { 0%, 35% { transform: scale(.3); opacity: 0; } 45% { opacity: .6; } 100% { transform: scale(1.6); opacity: 0; } }
+@keyframes osmtw-route { to { stroke-dashoffset: -28; } }
+@keyframes osmtw-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .osmtw-loading-pin, .osmtw-loading-shadow, .osmtw-loading-ripple, .osmtw-loading-route, .osmtw-skeleton { animation: none; }
 }
 
 .highlight-yellow {
