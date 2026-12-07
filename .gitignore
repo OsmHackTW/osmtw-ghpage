@@ -16,3 +16,6 @@ thumbs.db
 _site
 .sass-cache
 .jekyll-metadata
+
+# sys files
+.DS_Store
