@@ -230,7 +230,7 @@ const sections = [
     group: "contribute",
     eyebrow: "07 · Developers",
     title: "開發者",
-    lead: "厭倦了看帳單臉色的地圖 API？全世界的志工已經幫你把地圖畫好了，你只要負責 import。圖資免費又開放，只需註明出處即可；官方圖磚是公共財，請溫柔對待，重度使用還請自架！",
+    lead: "厭倦了看帳單臉色的地圖 API？全世界的志願者已經幫你把地圖畫好了，你只要負責 import。圖資免費又開放，只需註明出處即可；官方圖磚是公共財，請溫柔對待，重度使用還請自架！",
     items: [
       {
         title: "switch2osm",

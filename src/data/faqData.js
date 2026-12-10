@@ -9,27 +9,27 @@ const faqSections = [
       {
         question: "OpenStreetMap 開放街圖是什麼？",
         answer:
-          "OpenStreetMap（OSM、開放街圖）源起於英國，由 Steve Coast 在 2004 年成立。和開放資料（Open Data）的核心精神一樣，OSM 強調開放與自由——地圖由全球在地社群共同協作繪製，使用開放的資料格式、開源工具，以及開放授權。",
+          "OpenStreetMap（OSM、開放街圖）是一份由全球志願者共同建立、任何人都能編輯的世界地圖資料庫。它於 2004 年由英國的 Steve Coast 發起：當時英國官方圖資取得不易且費用高昂，於是他號召大家動手繪製一份自由的地圖。OSM 收錄的不只是道路，還包括建築、商店、步道、公車站牌與無障礙設施等各式地理資訊，並以開放的資料格式與《開放資料庫授權》（ODbL）釋出，任何人都能自由取用。專案的伺服器與基礎設施由非營利的 OpenStreetMap 基金會（OSMF）維運，各地社群則負責在地的繪製與推廣，例如台灣在地社群。如今許多導航、App、人道救援與學術研究都以 OSM 為基礎；和開放資料（Open Data）的精神一樣，這份地圖屬於每一個人。",
       },
       {
         question: "OSM 的地圖從哪裡來？",
         answer:
-          "主要來自志願者的貢獻：上傳 GPS 軌跡、參考衛星影像描繪道路與建築。2010 年海地地震後，微軟 Bing Map 將衛星影像授權給 OSM 社群使用，大幅加速了全球地圖的完整度。",
+          "主要來自世界各地志願者的貢獻：實地踏查、上傳 GPS 軌跡、對照衛星或航空影像描繪道路與建築，以及匯入授權相容的開放資料。2010 年海地地震後，全球志願者在短時間內依據災後影像繪出當地詳細地圖，讓 OSM 在救災中嶄露頭角；同年 11 月，微軟宣布開放 Bing 空照影像供 OSM 繪圖使用，2017 年 Esri 亦開放其 World Imagery 衛星影像。此外，Mapillary、KartaView（原 OpenStreetCam）等街景平台的照片，可用以確認道路名稱、商戶、景點與交通標誌，持續加快全球圖資的完善。Panoramax 則是由 OSM 法國社群與法國國家地理研究院（IGN）共同發起的開源、去中心化街景平台，台灣社群亦架設了 Panoramax 台灣站 https://panoramax.osm.tw/ ，歡迎上傳你拍攝的街景照片。",
       },
       {
         question: "為什麼要用 OSM？",
         answer:
-          "OSM 就像地圖版的維基百科——開放、透明、免費。相較於 Google Maps 等商業服務的授權限制與高昂費用，OSM 讓任何人都能自由取用地理資訊。想了解更多，可以參考 https://switch2osm.org/",
+          "OSM 就像地圖版的維基百科——開放、透明、免費。相較於 Google Maps 等商業服務，它有幾個明顯的好處：一、資料可自由取用，不需付授權費，亦不受服務條款綁定，只要標示出處即可。二、資料屬於大眾，你可以下載整份圖資，自訂地圖樣式、離線使用，或結合自己的資料進行分析。三、由在地使用者共同維護，小巷、步道、無障礙設施等細節在許多地區往往更完整，發現錯誤亦能立即動手修正。四、每一筆修改都有公開紀錄，來源透明、可追溯。想把網站或 App 從商業地圖置換成 OSM，可以參考 https://switch2osm.org/。",
       },
       {
         question: "我要如何參與？",
         answer:
-          "歡迎加入！首先到 https://www.openstreetmap.org/ 申請帳號。發現地圖有誤？幾分鐘就能幫忙標記修正。出遊時也可以用手機記錄軌跡，或用 iD 編輯器直接線上編輯。不熟悉的話，可以參考我們的教學文件，或參加社群活動，大家都很歡迎新手！",
+          "歡迎加入！參與的方式有很多種，依你的時間與興趣挑選即可。到 https://www.openstreetmap.org/ 註冊帳號後，就能用網頁版的 iD 編輯器直接修改地圖；發現錯誤但不想自己動手，亦可以在地圖上留下備註（Note），請其他貢獻者協助確認。出門時，可以用 StreetComplete、Every Door 等手機 App 順手補上店家營業時間、路面材質等資訊，或記錄 GPS 軌跡、拍攝街景照片上傳到 Panoramax 台灣站。第一次接觸的話，可以先看我們的入門指南 https://osm.tw/qsg ，或參加近期的社群活動 https://osm.tw/events ，現場有夥伴可以帶你上手，非常歡迎新手！",
       },
       {
         question: "你們是 OSM 品牌或專櫃的客服嗎？",
         answer:
-          "不是。開放街圖台灣（OSMTW）是志願者組成的地圖社群，不販售任何商品，也和名稱同樣縮寫為 OSM 的公司、品牌或店家沒有關係。購物、發票、售後服務等問題，請直接聯絡你購買的店家。",
+          "不是哦，不是這樣喔。開放街圖台灣社群（OSMTW、OSM台灣）是由志願者組成的在地社群，並未販售任何商品，亦與其他簡稱「OSM」的公司、品牌或店家無關。如有購物、發票或售後服務等問題，請洽詢原購買通路或品牌官方客服。另外提醒：本社群不會主動致電或傳訊息處理訂單、退款或分期付款，亦不會要求你操作 ATM、網路銀行，或提供信用卡、帳號密碼等資料。若有人自稱是「OSM 客服」提出上述要求，極可能是詐騙，請立即停止聯繫，並撥打 165 反詐騙諮詢專線查證。",
       },
     ],
   },
@@ -40,23 +40,66 @@ const faqSections = [
       {
         question: "OSM 可以用在商業用途嗎？",
         answer:
-          "可以！關鍵在於你有沒有修改地圖內容，簡而言之：沒動地圖就自由用，改了就要回饋社群。。如果沒有修改（例如直接印出來、做加值應用、商業引用），可以自由使用，不需要回饋。但如果有修改或更新地圖資料，就必須以開放格式將修改後的內容回饋給 OSM 社群。",
+          "當然可以！OSM 資料採用《開放資料庫授權》（ODbL），無論個人、教育、商業或政府用途皆可自由使用，無須註冊或申請，亦不收取任何授權費用，只需遵守兩項條件：一、必須標示出處（見下一題）。二、「相同方式分享」：如果你修改或擴充了 OSM 資料（及衍生之資料庫）並提供給組織以外的人使用，這份資料亦必須以 ODbL 授權。用 OSM 資料做成的地圖、圖片、影片或商品屬於「製成品」（Produced Work），可以用你自己的條款授權，但若有人索取，你要提供製成品所用的 OSM 資料與衍生資料庫；沒改過資料的話，請對方到 openstreetmap.org 取得即可。只在自己或公司內部使用、沒有對外公開，則不需要分享任何東西。修改後的資料不強制回饋給 OSM，但我們非常歡迎你直接貢獻回地圖上！",
+      },
+      {
+        question: "我發現有網路上標示來源的方法不盡相同，哪一種才是正確的？",
+        answer:
+          "依照 OSM 基金會（OSMF）的標示指引，出處必須寫明「OpenStreetMap」，並讓人知道資料採 ODbL 授權；最簡單的做法，是把「OpenStreetMap」連結到 https://www.openstreetmap.org/copyright 。若地圖是你用 OSM 資料自行繪製的，官方指引建議採用「Map data from OpenStreetMap」；傳統寫法「© OpenStreetMap contributors」與「© OpenStreetMap」亦仍然有效。不論採用哪種寫法，文字都必須清楚易讀，並考量字體大小、顏色對比與顯示時間。網頁上的互動地圖，出處通常標在地圖角落，傳統上是右下角。完整規範請見 https://osmfoundation.org/wiki/Licence/Attribution_Guidelines （僅提供英語）。如需使用中文標示，台灣社群建議採用「地圖資料源於 OpenStreetMap 貢獻者」、「地圖資料源於開放街圖貢獻者」、「© OpenStreetMap 貢獻者」或「© 開放街圖貢獻者」，但此非 OSMF 官方指引。",
+      },
+      {
+        question: "我想把 OSM 地圖截圖放進網頁、簡報或電子刊物，要怎麼標示？",
+        answer:
+          "在圖片上標示「Map data from OpenStreetMap」或「© OpenStreetMap」，可以的話把文字連結到 https://www.openstreetmap.org/copyright 。通常放在右下角，但放在圖上任何位置都可以。同一份文件裡有多張截圖時，標示一次即可。如果截圖範圍小於一萬平方公尺、地圖要素少於 100 個，或只是小縮圖、小圖示，則不需要標示。",
       },
       {
         question:
           "我想把 OSM 地圖印在傳單上，還可以加上其他語言的標籤嗎？需要申請授權嗎？",
         answer:
-          "在地圖上加標籤屬於修改行為。不過如果只是商業用途印傳單、沒有改動地圖本身的內容，是可以直接使用的，毌須另外申請。請記得標示出處，通常會在右下角標註「© OpenStreetMap contributors」或「© OpenStreetMap 貢獻者」。",
+          "可以！而且毋須申請。在 OSM 地圖上疊加自己的標籤、圖示或其他語言文字，是在製作「製成品」，並沒有修改 OSM 資料庫，所以只要標示出處即可。印刷品沒辦法點連結，因此除了出處文字「Map data from OpenStreetMap」或「© OpenStreetMap」（擇一）之外，還須同時印出網址 `openstreetmap.org/copyright`。出處可以放在地圖旁，或依刊物慣例放在註腳、致謝頁。",
       },
       {
         question: "我想設計成海報印刷販售，可以嗎？",
         answer:
-          "可以！只要標示出處「© OpenStreetMap contributors」或「© OpenStreetMap 貢獻者」（通常在右下角）即可。詳細授權說明可以參考 https://www.openstreetmap.org/copyright",
+          "可以！在地圖旁標示「Map data from OpenStreetMap」或「© OpenStreetMap」（擇一），並須同時印出網址 `openstreetmap.org/copyright`。海報作為商品販售時，包裝和銷售處（例如商品網頁）亦要標示出處。詳細授權說明可以參考 https://www.openstreetmap.org/copyright/zh-TW",
       },
       {
-        question: "我想把 OSM 地圖印在衣服或包包上販售，出處要標在哪裡？",
+        question:
+          "我想把 OSM 地圖印在衣服或包包上販售，可以嗎？出處又要標在哪裡？",
         answer:
-          "可以販售！由於衣物和包包沒有明顯的角落可以標示出處，因此建議標在吊牌或洗標上，寫上「地圖資料 © OpenStreetMap 貢獻者」即可。詳細授權說明請參考 https://www.openstreetmap.org/copyright",
+          "可以！依照 OSMF 的標示指引，使用 OSM 資料的實體商品，要在包裝和銷售處（例如商品網頁、店內標價卡）標示出處，並盡可能在商品本身標示，例如吊牌或洗標。出處文字為「Map data from OpenStreetMap」或「© OpenStreetMap」（擇一），並須同時印出網址 `openstreetmap.org/copyright`，文字必須清晰可辨。",
+      },
+      {
+        question:
+          "影音作品（例如電視節目、電影、廣告或網路影片）用到 OSM 地圖，要怎麼標示？",
+        answer:
+          "出處文字為「Map data from OpenStreetMap」或「© OpenStreetMap」（擇一），標示位置則依地圖在作品中的份量而定。OSM 地圖是次要角色時（例如劇情片中出現的地圖），可標在地圖上、片尾字幕或線上影片的說明欄；標在片尾或說明欄時，須同時附上網址 `openstreetmap.org/copyright`。OSM 地圖是作品的主要內容時，除了在片尾或說明欄附上網址，畫面中的地圖亦須標示（通常放在角落）；只要停留足夠時間、清楚可讀即可，鏡頭移動或縮放時不必全程顯示。至於拍攝時剛好入鏡的他人地圖（例如路人筆電上的畫面），只要不刻意修掉原有的出處標示，便無須另外處理。",
+      },
+      {
+        question: "OSM 官網的地圖圖磚可以免費用在我的商業網站或 App 嗎？",
+        answer:
+          "不建議，流量大的網站或 App 尤其不該直接使用。OSM 的「資料」是免費的，但官方圖磚伺服器（`tile.openstreetmap.org`）靠捐款維持，是為了支援專案與社群而提供，並非商業圖磚服務。若仍要使用，必須遵守圖磚使用政策並正確標示出處：https://operations.osmfoundation.org/policies/tiles/ 。商業或高流量用途，我們強烈建議自行架設圖磚伺服器，或改用以 OSM 資料提供圖磚服務的商業廠商。",
+      },
+      {
+        question: "我可以販售 OSM 資料，或用 OSM 資料做成的資料嗎？",
+        answer:
+          "可以，收費多少由你決定。但源自 OSM 的資料仍必須以 ODbL 授權，買方因此有權再轉發，甚至免費提供給其他人。換句話說，你能收費的是整理、加工與服務的價值，而不是資料本身的獨家使用權。",
+      },
+      {
+        question:
+          "我可以拿 OSM 來比對、檢查自己的圖資嗎？會不會因此要用 ODbL 分享？",
+        answer:
+          "可以，只要是「比對」而不是「複製」就不會構成。比對後若要修改自己的資料，修改內容要來自你自己的實地查證，或你直接取得的非 OSM 來源。例如發現路名不一致，就到現場確認路名；發現行政界線不同，就回頭查官方的原始資料。簡單說：可以比，不能抄！",
+      },
+      {
+        question: "我可以向 OSM 基金會申請其他授權，或請他們簽署授權同意書嗎？",
+        answer:
+          "恐怕沒辦法。OSM 基金會（OSMF）與全體貢獻者有約定，只能以 ODbL 授權釋出資料，無法個別豁免或改用其他授權；各筆資料的著作權亦仍屬於貢獻者本人。授權同意書常見的所有權移轉、全面豁免、賠償與保證等條款，OSMF 亦都無法簽署。其實多數情況下，只要依 ODbL 正確標示出處就能合法使用，便毋須要另外簽同意書。",
+      },
+      {
+        question: "這些說明算法律意見嗎？我想確認自己的使用方式是否符合授權。",
+        answer:
+          "上述有關授權之說明係整理自 OSM 基金會（OSMF）之授權常見問答及標示指引，僅供一般參考，並不構成任何法律意見，亦不保證適用於閣下之個別情形。如需確認特定使用方式是否符合授權條款，請諮詢或聘請法律顧問。OSMF 就常見使用情境訂有社群指引：https://osmfoundation.org/wiki/Licence/Community_Guidelines ，完整授權常見問答請參閱 https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ （僅提供英語版本）。指引未涵蓋之問題，得來函 legal-questions@osmfoundation.org 洽詢；惟該信箱由志願者處理，恕不保證回覆時限，寄出後 60 日內未獲回覆前，請勿重複來函。",
       },
     ],
   },
@@ -76,7 +119,7 @@ const faqSections = [
       {
         question: "我是店家，網路上的店家資訊有誤，可以請你們幫忙更正嗎？",
         answer:
-          "OSM 的資料由所有人共同編輯，社群不代為修改特定店家的資訊。你可以到 https://www.openstreetmap.org/ 註冊後自行更新名稱、地址、營業時間等，或在地圖上留下備註請社群協助確認：https://www.openstreetmap.org/note/new 。另外，Google 搜尋結果和 Google 地圖上的商家資訊來自 Google，不是 OSM，請透過 Google 商家檔案更正。星級評等、宣傳文案這類內容也不屬於地圖資料。",
+          "OSM 的資料由所有人共同編輯，社群不代為修改特定店家的資訊。你可以到 https://www.openstreetmap.org/ 註冊後自行更新名稱、地址、營業時間等，或在地圖上留下備註請社群協助確認：https://www.openstreetmap.org/note/new 。另外，Google 搜尋結果和 Google 地圖上的商家資訊來自 Google，不是 OSM，請透過 Google 商家檔案更正。星級評等、宣傳文案這類內容亦不屬於地圖資料。",
       },
     ],
   },
@@ -102,7 +145,7 @@ const faqSections = [
       {
         question: "我一直進不了 OSM 的製圖編輯頁面",
         answer:
-          "有可能是 OSM 官方伺服器正在維護。可以到官方論壇查看最新狀況：https://community.openstreetmap.org/",
+          "有可能是 OSM 官方伺服器正在維護。可以到官方社區論壇查看最新狀況：https://community.openstreetmap.org/",
       },
       {
         question: "我要在網站外嵌 OSM 地圖，有什麼要注意的？",
@@ -118,7 +161,7 @@ const faqSections = [
       {
         question: "OSM 地圖上標示了軍事設施（營區），這樣安全嗎？",
         answer:
-          "這是 OSM 資料完整性的討論議題。台灣社群也有收到民眾和相關單位的反映，但這類內容的最終決定權在英國的 OpenStreetMap Foundation，台灣社群無法代為決定移除。如果你有顧慮，建議透過 OSM 官方社群管道反映。",
+          "這是 OSM 資料完整性的討論議題。台灣社群亦有收到民眾和相關單位的反映，但這類內容的最終決定權在英國的 OpenStreetMap Foundation，台灣社群無法代為決定移除。如果仍有顧慮，建議透過 OSM 官方社群管道反映。",
       },
       {
         question: "我想用 OSM，但不想在自己的地圖上顯示軍事設施，可以嗎？",
@@ -128,7 +171,7 @@ const faqSections = [
       {
         question: "路上看到沒有標示的街景車，是在偷拍嗎？",
         answer:
-          "不一定。除了 Google、Apple，還有許多圖資商、導航與自駕車公司、測量單位都在收集街景影像，車身不一定有明顯標示。開放社群也會拍！志工用手機、行車紀錄器或環景相機記錄街景，上傳到開放的街景平台，用來協助畫地圖、確認路名與店家。這些平台會自動模糊人臉和車牌，對特定照片有疑慮也可以在平台上回報。想了解或一起參與，可以看看台灣社群維護的 Panoramax 台灣站 https://panoramax.osm.tw/ ，以及 Mapillary https://www.mapillary.com/ 。",
+          "不一定。除了 Google、Apple，還有許多圖資商、導航與自駕車公司、測量單位都在收集街景影像，車身不一定有明顯標示。開放社群亦有拍攝！志願者利用手機、行車紀錄器或環景相機記錄街景，上傳到開放的街景平台，用來協助畫地圖、確認路名與店家。這些平台會自動模糊人臉和車牌，對特定照片有疑慮亦可以在平台上回報。想了解或一起參與，可以看看台灣社群維護的 Panoramax 台灣站 https://panoramax.osm.tw/ ，以及 Mapillary https://www.mapillary.com/ 。",
       },
     ],
   },
@@ -147,7 +190,7 @@ const faqSections = [
       },
       {
         question: "我想參加社群活動，有人數限制嗎？要怎麼報名？",
-        answer: `近期活動都列在 https://osm.tw/events （資料來自 OSMCal），每場的報名方式、需要填的資料寫在該活動的頁面上；也可以留意 Facebook 粉絲專頁的活動公告 ${socialLinks.facebook} ，或直接問社群夥伴。人數上限依場地而定；如果是學校或團體一次帶多人參加，建議請先與主辦方或社群取得聯繫，方便安排座位與交流。`,
+        answer: `近期活動都列在 https://osm.tw/events （資料來自 OSMCal），每場的報名方式、需要填的資料寫在該活動的頁面上；亦可以留意 Facebook 粉絲專頁的活動公告 ${socialLinks.facebook} ，或直接問社群夥伴。人數上限依場地而定；如果是學校或團體一次帶多人參加，建議請先與主辦方或社群取得聯繫，方便安排座位與交流。`,
       },
       {
         question: "可以在社群活動上宣傳我們的活動或競賽嗎？",
@@ -206,7 +249,7 @@ const easterEggSection = {
     {
       question: "怎麼還沒傳完啊——我的 changeset 上傳一直轉圈，是卡住了嗎？",
       answer:
-        "你等它三分鐘。OSM 伺服器有時候就是慢。不過如果你一次傳了幾千個節點，那建議下次拆小一點——大型 changeset 不只容易 timeout，社群審查起來也很吃力，一旦出錯整批都要追。建議每次只上傳一個邏輯單位的修改（例如一條路、一個區域），並在 changeset 留言寫清楚改了什麼、資料來源是哪裡（記得不能用 Google Maps）。上傳完可以用 OSMCha https://osmcha.org/ 確認自己的變更有沒有問題。真的卡死的話，關掉重開編輯器，通常還是會傳上去的，別急。",
+        "你等它三分鐘。OSM 伺服器有時候就是慢。不過如果你一次傳了幾千個節點，那建議下次拆小一點——大型 changeset 不只容易 timeout，社群審查起來亦很吃力，一旦出錯整批都要追。建議每次只上傳一個邏輯單位的修改（例如一條路、一個區域），並在 changeset 留言寫清楚改了什麼、資料來源是哪裡（記得不能用 Google Maps）。上傳完可以用 OSMCha https://osmcha.org/ 確認自己的變更有沒有問題。真的卡死的話，關掉重開編輯器，通常還是會傳上去的，別急。",
     },
     {
       question: "我在 OSM 社群裡感覺沒有存在感。Quid Faciam?",
