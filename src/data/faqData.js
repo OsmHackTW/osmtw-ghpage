@@ -99,7 +99,7 @@ const faqSections = [
       {
         question: "這些說明算法律意見嗎？我想確認自己的使用方式是否符合授權。",
         answer:
-          "上述有關授權之說明係整理自 OSM 基金會（OSMF）之授權常見問答及標示指引，僅供一般參考，並不構成任何法律意見，亦不保證適用於閣下之個別情形。如需確認特定使用方式是否符合授權條款，請諮詢或聘請法律顧問。OSMF 就常見使用情境訂有社群指引：https://osmfoundation.org/wiki/Licence/Community_Guidelines ，完整授權常見問答請參閱 https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ （僅提供英語版本）。指引未涵蓋之問題，得來函 legal-questions@osmfoundation.org 洽詢；惟該信箱由志願者處理，恕不保證回覆時限，寄出後 60 日內未獲回覆前，請勿重複來函。",
+          "上述有關授權之說明係整理自 OSM 基金會（OSMF）之授權常見問答及標示指引，僅供一般參考，並不構成任何法律意見，亦不保證適用於閣下之個別情形。如需確認特定使用方式是否符合授權條款，請諮詢或聘請法律顧問。OSMF 就常見使用情境訂有社群指引：https://osmfoundation.org/wiki/Licence/Community_Guidelines ，完整授權常見問答請參閱 https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ （僅提供英語版本）。指引未涵蓋之問題，可依 OSMF 聯絡頁面 https://osmfoundation.org/wiki/Contact 所列方式去函洽詢（僅提供英語版本）；惟相關信箱由 OSMF 志願者處理，恕無法保證回覆時限，寄出後 60 日內未獲回覆前，請勿重複去函。",
       },
     ],
   },
