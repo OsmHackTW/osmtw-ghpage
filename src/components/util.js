@@ -1,7 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import PropTypes from "prop-types";
+import Link from "next/link";
 
 // common components 共通元件
+
+const externalLinkProps = { target: "_blank", rel: "noopener noreferrer" };
 
 const ExtLinkIcon = () => (
   <svg
@@ -14,43 +17,40 @@ const ExtLinkIcon = () => (
   </svg>
 );
 
-const EnIcon = () => (
-  <span className="text-xs text-slate-600 dark:text-neutral-400">(英語)</span>
+const RightArrowIcon = () => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
 );
 
-const Accordion = ({ title, content }) => {
-  const [isActive, setIsActive] = useState(false);
-
-  return (
-    <div className="shadow-md border rounded my-4">
-      <button
-        type="button"
-        className="flex w-full justify-between p-4 leading-normal duration-700"
-        onClick={() => setIsActive(!isActive)}
-      >
-        <div className="block-inline">{title}</div>
-        <div className="text-lg block-inline">{isActive ? "-" : "+"}</div>
-      </button>
-      {isActive ? (
-        <div className="overflow-hidden border-l-2 bg-slate-50 border-indigo-500 leading-normal">
-          <div className="p-5">{content}</div>
-        </div>
-      ) : null}
-    </div>
+// Internal routes go through next/link; external links open in a new tab and get the external-link icon.
+const SmartLink = ({ href, isExternal = false, className, children }) =>
+  isExternal ? (
+    <a href={href} className={className} {...externalLinkProps}>
+      {children}
+      <ExtLinkIcon />
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
   );
-};
 
-const Pre = ({ content }) => (
-  <span className="font-mono bg-indigo-50 mx-0.5">{content}</span>
-);
-
-Accordion.propTypes = {
-  title: PropTypes.node.isRequired,
-  content: PropTypes.node.isRequired,
-};
-
-Pre.propTypes = {
-  content: PropTypes.node.isRequired,
+SmartLink.propTypes = {
+  href: PropTypes.string.isRequired,
+  isExternal: PropTypes.bool,
+  className: PropTypes.string,
+  children: PropTypes.node.isRequired,
 };
 
 // OSM credit pinned to the bottom-right of a map-backed hero; the parent must be `relative`.
@@ -59,6 +59,7 @@ const MapAttribution = () => (
     地圖資料 ©{" "}
     <a
       href="https://www.openstreetmap.org/copyright"
+      {...externalLinkProps}
       className="text-aozora-800 underline dark:text-aozora-300"
     >
       OpenStreetMap 貢獻者
@@ -66,4 +67,10 @@ const MapAttribution = () => (
   </p>
 );
 
-export { ExtLinkIcon, EnIcon, Accordion, Pre, MapAttribution };
+export {
+  externalLinkProps,
+  ExtLinkIcon,
+  RightArrowIcon,
+  SmartLink,
+  MapAttribution,
+};

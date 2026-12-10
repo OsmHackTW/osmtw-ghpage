@@ -1,7 +1,7 @@
 import React from "react";
 import PropTypes from "prop-types";
 import HeaderAligned from "./headerAligned";
-import { ExtLinkIcon, MapAttribution } from "./util";
+import { ExtLinkIcon, MapAttribution, externalLinkProps } from "./util";
 
 // Compact hero shared by secondary pages (/events, /news): faded OSM map texture, title, intro, two actions.
 const DownArrowIcon = () => (
@@ -30,7 +30,7 @@ const Action = ({ href, label, external = false, variant }) => (
   <a
     href={href}
     className={`inline-flex items-center gap-2 rounded-full font-bold no-underline duration-300 ${actionClass[variant]}`}
-    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    {...(external ? externalLinkProps : {})}
   >
     {label}
     {external ? <ExtLinkIcon /> : <DownArrowIcon />}
@@ -38,7 +38,7 @@ const Action = ({ href, label, external = false, variant }) => (
 );
 
 export default function PageHero({
-  backdrop,
+  backdropClassName = "",
   eyebrow,
   title,
   description,
@@ -49,8 +49,7 @@ export default function PageHero({
   return (
     <section
       aria-labelledby="page-hero-title"
-      className="relative bg-osmtw-page-hero border-b border-slate-200 dark:border-neutral-700"
-      style={backdrop ? { "--page-hero-image": backdrop } : undefined}
+      className={`relative bg-osmtw-page-hero border-b border-slate-200 dark:border-neutral-700 ${backdropClassName}`}
     >
       <HeaderAligned className="py-16 md:py-[72px] flex flex-col items-start gap-4">
         <p className="text-[15px] font-bold tracking-widest uppercase text-warabi-500 dark:text-warabi-200">
@@ -101,8 +100,8 @@ Action.propTypes = {
   variant: PropTypes.oneOf(["primary", "secondary"]).isRequired,
 };
 PageHero.propTypes = {
-  // CSS <image> value overriding the default map texture, e.g. an image-set(...)
-  backdrop: PropTypes.string,
+  // global.css class setting --page-hero-image to override the default map texture
+  backdropClassName: PropTypes.string,
   eyebrow: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   description: PropTypes.node.isRequired,

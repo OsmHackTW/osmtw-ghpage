@@ -1,16 +1,25 @@
 import React from "react";
 import PropTypes from "prop-types";
-import Link from "next/link";
 import HeaderAligned from "./headerAligned";
 import { socialLinks } from "../config";
+import { SmartLink } from "./util";
 
 const communityLinks = [
-  { label: "聯絡我們", href: "/contact" },
+  {
+    label: "聯絡我們",
+    href: "/contact",
+    isExternal: false,
+  },
+  {
+    label: "近期活動",
+    href: "/events",
+    isExternal: false,
+  },
   {
     label: "社群討論板",
     href: socialLinks.forum,
+    isExternal: true,
   },
-  { label: "近期活動", href: "/events" },
 ];
 
 // Closing "ask the community" block shared by the homepage and /qsg.
@@ -29,18 +38,16 @@ export default function CommunityStrip({ className = "" }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
-          {communityLinks.map((link) => {
-            const LinkTag = link.href.startsWith("/") ? Link : "a";
-            return (
-              <LinkTag
-                key={link.href}
-                href={link.href}
-                className="inline-flex items-center min-h-11 px-5 rounded-full no-underline border border-slate-500 text-warabi-700 hover:bg-slate-100 dark:border-neutral-400 dark:text-neutral-100 dark:hover:bg-neutral-600"
-              >
-                {link.label}
-              </LinkTag>
-            );
-          })}
+          {communityLinks.map(({ href, label, isExternal }) => (
+            <SmartLink
+              key={href}
+              href={href}
+              isExternal={isExternal}
+              className="inline-flex items-center min-h-11 px-5 rounded-full no-underline border border-slate-500 text-warabi-700 hover:bg-slate-100 dark:border-neutral-400 dark:text-neutral-100 dark:hover:bg-neutral-600"
+            >
+              {label}
+            </SmartLink>
+          ))}
         </div>
       </HeaderAligned>
     </section>

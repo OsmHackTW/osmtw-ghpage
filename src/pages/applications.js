@@ -3,15 +3,14 @@ import PropTypes from "prop-types";
 
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
-import { ExtLinkIcon } from "../components/util";
-import { apps } from "../components/appsData";
+import { ExtLinkIcon, SmartLink, externalLinkProps } from "../components/util";
+import { apps } from "../data/appsData";
 
 const ToolCard = ({ href, name, provider, description, platform }) => (
   <a
     href={href}
     className="block min-h-[130px] bg-white dark:bg-neutral-800 rounded-xl p-5 shadow-sm border border-slate-100 dark:border-neutral-600 hover:dark:bg-neutral-700/65 hover:shadow-md transition no-underline"
-    target="_blank"
-    rel="noreferrer noopener"
+    {...externalLinkProps}
   >
     <div className="font-semibold text-xl text--warabi">
       {name} <ExtLinkIcon />
@@ -211,24 +210,21 @@ const AboutPage = () => (
               ))}
               <p className="text-sm text-slate-600 dark:text-neutral-400">
                 更多請瀏覽：
-                <a
+                <SmartLink
+                  isExternal
                   href="https://osm-apps.org/"
                   className="text--warabi"
-                  target="_blank"
-                  rel="noreferrer noopener"
                 >
                   OSM App Catalog
-                </a>
-                <ExtLinkIcon />及
-                <a
+                </SmartLink>
+                及
+                <SmartLink
+                  isExternal
                   href="https://github.com/osmlab/awesome-openstreetmap"
                   className="text--warabi"
-                  target="_blank"
-                  rel="noreferrer noopener"
                 >
                   osmlab/awesome-openstreetmap
-                </a>
-                <ExtLinkIcon />
+                </SmartLink>
               </p>
             </div>
           </div>

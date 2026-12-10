@@ -6,13 +6,13 @@ import PageMeta from "../components/metadata";
 import PageHero from "../components/pageHero";
 import HeaderAligned from "../components/headerAligned";
 import CommunityStrip from "../components/communityStrip";
-import { ExtLinkIcon } from "../components/util";
+import {
+  ExtLinkIcon,
+  RightArrowIcon,
+  externalLinkProps,
+} from "../components/util";
 import { socialLinks } from "../config";
 
-const NEWS_BACKDROP =
-  "image-set(url('/assets/images/news-backdrop.webp') type('image/webp'), url('/assets/images/news-backdrop.png') type('image/png'))";
-
-// Static portal: only entry points to where news is published, so nothing here goes stale.
 const SOURCES = [
   {
     href: socialLinks.forum,
@@ -153,23 +153,6 @@ const CHANNELS = [
 ];
 
 const isInternal = (href) => href.startsWith("/");
-const externalProps = { target: "_blank", rel: "noopener noreferrer" };
-
-const RightArrowIcon = () => (
-  <svg
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
 
 const SourceCard = ({
   href,
@@ -190,7 +173,7 @@ const SourceCard = ({
     <LinkTag
       href={href}
       className="group grid grid-rows-subgrid row-span-4 gap-4 no-underline text-slate-900 dark:text-white"
-      {...(internal ? {} : externalProps)}
+      {...(internal ? {} : externalLinkProps)}
     >
       <span className="relative flex items-center justify-center h-60 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 dark:border-neutral-700">
         <picture className="contents">
@@ -248,8 +231,8 @@ const ChannelItem = ({
   <li>
     <a
       href={href}
-      {...externalProps}
-      rel={verify ? `${externalProps.rel} me` : externalProps.rel}
+      {...externalLinkProps}
+      rel={verify ? `${externalLinkProps.rel} me` : externalLinkProps.rel}
       className="flex items-center gap-4 h-full p-4 rounded-2xl border border-slate-200 no-underline text-slate-900 hover:bg-slate-50 dark:border-neutral-700 dark:text-white dark:hover:bg-neutral-800"
     >
       <span className="flex shrink-0 items-center justify-center w-16 h-16 rounded-[14px] bg-slate-100 text-aozora-800 dark:bg-neutral-800 dark:text-aozora-300">
@@ -282,7 +265,7 @@ const NewsPage = () => (
       description="台灣開放街圖社群的消息來源：社群論壇公告、週刊OSM、近期活動，以及 Facebook、Mastodon、Telegram 等社群頻道。 Where the OpenStreetMap Taiwan community shares news: forum announcements, weeklyOSM, events and community channels."
     />
     <PageHero
-      backdrop={NEWS_BACKDROP}
+      backdropClassName="osmtw-page-hero-news"
       eyebrow="News & Announcements"
       title="新聞公告"
       description="想知道社群最近在做什麼，我們都整理好了。"

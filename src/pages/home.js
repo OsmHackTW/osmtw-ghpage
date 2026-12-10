@@ -1,9 +1,9 @@
 import * as React from "react";
 import Link from "next/link";
 import Layout from "../components/layouts/layout";
-import { uriComponents } from "../components/navData";
-import { landingPageComponents } from "../components/landingData";
-import { ExtLinkIcon, MapAttribution } from "../components/util";
+import { uriComponents } from "../data/navData";
+import { landingPageComponents } from "../data/landingData";
+import { MapAttribution, RightArrowIcon, SmartLink } from "../components/util";
 
 import PageMeta from "../components/metadata";
 import CommunityStrip from "../components/communityStrip";
@@ -44,12 +44,13 @@ export default function Home() {
                 <span className="block md:inline">自由開放的圖資</span>
                 <span className="block md:inline">廣泛運用的圖資</span>
               </div>
-              <Link
+              <SmartLink
+                isExternal
                 href="https://osm.org/"
                 className="my-2 px-6 py-2 md:my-4 md:px-8 md:py-4 rounded-full font-semibold tracking-wide bg-warabi-600 text-white outline-hidden focus:outline-hidden hover:shadow-lg hover:bg-warabi-700 transition duration-200 ease-in-out"
               >
-                立刻開始使用 <ExtLinkIcon />
-              </Link>
+                立刻開始使用
+              </SmartLink>
             </div>
           </div>
           <MapAttribution />
@@ -156,13 +157,13 @@ export default function Home() {
                 地理資訊是全民共享的寶貴資源，透過開放協作的力量，讓人人都能參與地圖的建構與維護，攜手打造更完整、更精準的地理世界。
               </h3>
               <div className="flex items-center mb-8">
-                <a
+                <SmartLink
+                  isExternal
                   href="https://osm.org/"
-                  aria-label=""
                   className="inline-flex items-center justify-center h-12 py-px px-6 mr-6 font-medium tracking-wide text-warabi-700 transition duration-200 rounded-full shadow-md bg-white hover:bg-warabi-50 focus:shadow-outline focus:outline-hidden"
                 >
-                  開始畫圖 <ExtLinkIcon />
-                </a>
+                  開始畫圖
+                </SmartLink>
                 <Link
                   href="/qsg#mapper"
                   className="inline-flex items-center font-semibold text-white transition-colors duration-200 hover:text-warabi-200"
@@ -222,16 +223,13 @@ export default function Home() {
                 <div className="text-base mb-2 md:text-lg text-slate-700 dark:text-white">
                   OpenStreetMap及其他應用服務有提供多種地圖樣式，即使是相同的資料也會給你帶來截然不同的感受！
                 </div>
-                <a
+                <SmartLink
+                  isExternal
                   className="inline-flex items-center font-semibold text-warabi-600 dark:text-warabi-200"
                   href="https://wiki.openstreetmap.org/wiki/Tile_servers"
-                  aria-label=""
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   探索更多地圖樣式
-                  <ExtLinkIcon />
-                </a>
+                </SmartLink>
                 <span className="text-slate-600 dark:text-neutral-400 text-xs mx-1">
                   (英語)
                 </span>
@@ -301,21 +299,11 @@ export default function Home() {
                           {description}
                         </p>
                         <Link
-                          className="mt-3 text-warabi-600 hover:text-warabi-700 inline-flex items-center"
+                          className="mt-3 text-warabi-600 hover:text-warabi-700 inline-flex items-center gap-2"
                           href={route}
                         >
                           {learnMore}
-                          <svg
-                            className="w-4 h-4 ml-2"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="3"
-                          >
-                            <path d="M5 12h14M12 5l7 7-7 7" />
-                          </svg>
+                          <RightArrowIcon />
                         </Link>
                       </div>
                     </div>

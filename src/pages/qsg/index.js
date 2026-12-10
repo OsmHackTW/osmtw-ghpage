@@ -3,8 +3,8 @@ import PropTypes from "prop-types";
 import Link from "next/link";
 import Layout from "../../components/layouts/layout";
 import PageMeta from "../../components/metadata";
-import { qsgSections } from "../../components/qsgData";
-import { ExtLinkIcon } from "../../components/util";
+import { qsgSections } from "../../data/qsgData";
+import { SmartLink } from "../../components/util";
 import HeaderAligned from "../../components/headerAligned";
 import CommunityStrip from "../../components/communityStrip";
 
@@ -53,15 +53,13 @@ function RoleSection({ section }) {
               {item.desc}
             </p>
             {item.href && (
-              <a
+              <SmartLink
+                isExternal
                 href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="mt-auto text-sm font-bold text-warabi-600 dark:text-warabi-300 hover:underline"
               >
                 {item.linkLabel}
-                <ExtLinkIcon />
-              </a>
+              </SmartLink>
             )}
           </li>
         ))}

@@ -55,6 +55,10 @@ html {
     var(--page-hero-image, image-set(url('/assets/images/landing-backdrop.webp') type('image/webp'), url('/assets/images/landing-backdrop.png') type('image/png')));
 }
 
+/* PageHero backdrops: replace style-src 'self' to fix CSP issue */
+.osmtw-page-hero-events { --page-hero-image: image-set(url('/assets/images/events-backdrop.webp') type('image/webp'), url('/assets/images/events-backdrop.png') type('image/png')); }
+.osmtw-page-hero-news { --page-hero-image: image-set(url('/assets/images/news-backdrop.webp') type('image/webp'), url('/assets/images/news-backdrop.png') type('image/png')); }
+
 /* Events loading state (src/pages/events.js) */
 .osmtw-loading-pin { animation: osmtw-pin-drop 1.6s cubic-bezier(.3, .7, .4, 1) infinite; transform-box: fill-box; transform-origin: 50% 100%; }
 .osmtw-loading-shadow { animation: osmtw-pin-shadow 1.6s cubic-bezier(.3, .7, .4, 1) infinite; transform-box: fill-box; transform-origin: 50% 50%; }

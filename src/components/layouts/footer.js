@@ -1,11 +1,27 @@
 import React from "react";
-import Link from "next/link";
-import { uriComponents } from "../navData";
-import { ExtLinkIcon } from "../util";
+import PropTypes from "prop-types";
+import { uriComponents } from "../../data/navData";
+import { SmartLink } from "../util";
 
-const externalProps = { target: "_blank", rel: "noopener noreferrer" };
 const linkHover =
   "text-neutral-200 underline-offset-2 transition-colors hover:text-white hover:underline";
+
+const FooterLink = ({ title, path, isExternal, className }) => (
+  <SmartLink
+    href={path}
+    isExternal={isExternal}
+    className={`whitespace-pre-line font-medium ${linkHover} ${className}`}
+  >
+    {title}
+  </SmartLink>
+);
+
+FooterLink.propTypes = {
+  title: PropTypes.string.isRequired,
+  path: PropTypes.string.isRequired,
+  isExternal: PropTypes.bool,
+  className: PropTypes.string.isRequired,
+};
 
 function Footer() {
   return (
@@ -25,68 +41,44 @@ function Footer() {
             年，是內容自由且所有人都能夠編輯的世界地圖協作計劃。
             經過多年的發展，世界各地的地理圖資逐漸增加，部分地區圖資的詳細程度甚至可用以一般商業應用。
           </div>
-          <ul className="grid grid-cols-3 gap-4 px-1 my-2">
-            {uriComponents.footerLink.infoLinks.map(
-              ({ title, path, isExternal }) => {
-                const LinkTag = isExternal ? "a" : Link;
-                return (
-                  <li key={title}>
-                    <LinkTag
-                      href={path}
-                      {...(isExternal ? externalProps : {})}
-                      className={`inline-flex items-start min-h-11 py-1 whitespace-pre-line text-xs font-medium ${linkHover}`}
-                    >
-                      {title}
-                      {isExternal ? <ExtLinkIcon /> : null}
-                    </LinkTag>
-                  </li>
-                );
-              },
-            )}
+          <ul className="flex flex-wrap gap-x-8 gap-y-2 px-1 my-2">
+            {uriComponents.footerLink.infoLinks.map((link) => (
+              <li key={link.title}>
+                <FooterLink
+                  {...link}
+                  className="inline-flex items-start min-h-11 py-1 text-xs"
+                />
+              </li>
+            ))}
           </ul>
         </div>
 
-        <div className="p-5 w-full md:w-2/3 m-auto text-neutral-200 flex flex-wrap">
-          {uriComponents.footerSection.map((section) => (
-            <div
-              className="p-2 w-full my-4 md:w-1/3 md:my-0"
-              key={section.title}
-            >
-              <div className="text-xs uppercase underline tracking-widest text-neutral-100 font-medium mb-4">
-                {section.title}
-              </div>
-              {uriComponents.footerLink[section.list].map(
-                ({ title, path, isExternal }) => {
-                  const LinkTag = isExternal ? "a" : Link;
-                  return (
-                    <LinkTag
-                      key={title}
-                      href={path}
-                      {...(isExternal ? externalProps : {})}
-                      className={`my-2 block whitespace-pre-line text-sm font-medium ${linkHover}`}
-                    >
-                      {title}
-                      {isExternal ? <ExtLinkIcon /> : null}
-                    </LinkTag>
-                  );
-                },
-              )}
-              {section.title === "法律事項 Legal Stuff" ? (
-                <a
-                  className={`my-8 block text-xs font-medium ${linkHover}`}
+        <div className="p-5 w-full md:w-2/3 m-auto flex flex-wrap">
+          {uriComponents.footerSection.map(({ title, list }) => (
+            <section key={title} className="p-2 w-full my-4 md:w-1/3 md:my-0">
+              <h2 className="text-xs uppercase underline tracking-widest text-neutral-100 font-medium mb-4">
+                {title}
+              </h2>
+              <ul>
+                {uriComponents.footerLink[list].map((link) => (
+                  <li key={link.title}>
+                    <FooterLink {...link} className="my-2 block text-sm" />
+                  </li>
+                ))}
+              </ul>
+              {list === "legalLinks" ? (
+                <SmartLink
                   href="https://www.openstreetmap.org/copyright/zh-TW"
-                  {...externalProps}
+                  isExternal
+                  className={`my-8 flex gap-2 text-xs font-medium ${linkHover}`}
                 >
-                  <div className="flex gap-2">
-                    <div className="flex flex-col">
-                      <span>開放街圖版權與授權條款</span>
-                      <span>Copyright and License of OSM</span>
-                    </div>
-                    <ExtLinkIcon />
-                  </div>
-                </a>
+                  <span className="flex flex-col">
+                    <span>開放街圖版權與授權條款</span>
+                    <span>Copyright and License of OSM</span>
+                  </span>
+                </SmartLink>
               ) : null}
-            </div>
+            </section>
           ))}
         </div>
       </div>
@@ -112,13 +104,13 @@ function Footer() {
           </div>
 
           <div className="md:ml-auto mt-2 ml-2">
-            <a
+            <SmartLink
+              isExternal
               className="text-neutral-400 hover:text-white hover:underline underline-offset-2 transition-colors text-xs font-medium"
               href="https://github.com/OsmHackTW/osmtw-ghpage/"
-              {...externalProps}
             >
               在 GitHub 上查看原始碼
-            </a>
+            </SmartLink>
           </div>
         </div>
       </div>

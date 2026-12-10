@@ -3,8 +3,8 @@ import Link from "next/link";
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
 import AnchorBar from "../components/anchorBar";
-import { uriComponents } from "../components/navData";
-import { ExtLinkIcon } from "../components/util";
+import { uriComponents } from "../data/navData";
+import { SmartLink } from "../components/util";
 
 const signUpIllustration = "/assets/images/sign-up-illustration.png";
 // Derivative from https://github.com/openstreetmap/openstreetmap-website/blob/master/app/assets/images/sign-up-illustration.svg
@@ -34,16 +34,13 @@ const aboutPageComponents = {
               OSM
               的圖資允許所有人使用及編輯，全球的地圖資料庫會定期進行備份，使用者也可以直接下載這份圖資並在開放的規範下使用。OSM
               採用
-              <a
+              <SmartLink
+                isExternal
                 href="https://wiki.osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ"
                 className="text--warabi"
-                aria-label=""
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 《開放資料庫授權》（ODbL）
-                <ExtLinkIcon />
-              </a>
+              </SmartLink>
               <span className="text-slate-600 dark:text-neutral-400 text-sm mx-1">
                 (英語)
               </span>
@@ -324,14 +321,13 @@ const AboutPage = () => (
           ))}
         </div>
         <div className="flex justify-center gap-4">
-          <a
+          <SmartLink
+            isExternal
             href="https://www.openstreetmap.org/user/new"
             className="px-6 py-3 rounded-full font-semibold bg-warabi-500 text-white hover:bg-warabi-600 transition duration-200"
-            target="_blank"
-            rel="noopener noreferrer"
           >
-            立刻註冊 <ExtLinkIcon />
-          </a>
+            立刻註冊
+          </SmartLink>
           <Link
             href="/qsg"
             className="px-6 py-3 rounded-full font-semibold border-2 border-warabi-600 dark:border-warabi-300 text-warabi-600 dark:text-warabi-300 hover:bg-warabi-50/75 dark:hover:bg-neutral-700 transition duration-200"
@@ -341,15 +337,13 @@ const AboutPage = () => (
         </div>
         <p className="text-center text-sm text-slate-600 dark:text-neutral-300">
           也歡迎
-          <a
+          <SmartLink
+            isExternal
             href="https://ocf.neticrm.tw/civicrm/contribute/transact?id=16"
             className="link--warabi mx-1"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             捐款支持 Donate
-            <ExtLinkIcon />
-          </a>
+          </SmartLink>
           台灣開放街圖社群的營運及推廣活動。
         </p>
       </div>

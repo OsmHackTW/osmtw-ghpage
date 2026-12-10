@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
+import { SmartLink } from "../components/util";
 import { socialLinks } from "../config";
 
 const contactPageComponents = {
@@ -47,15 +48,14 @@ const ContactPage = () => (
             </h3>
             <div className="pt-4 pb-12 space-y-3">
               {contactPageComponents.communityButton.map((button) => (
-                <a
+                <SmartLink
+                  isExternal
                   href={button.href}
                   key={button.title}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-block bg-warabi-600 hover:bg-warabi-700 dark:hover:bg-warabi-400 px-4 py-2 mr-3 text-xs font-medium leading-6 text-center text-white rounded-full shadow"
                 >
                   {button.title}
-                </a>
+                </SmartLink>
               ))}
             </div>
           </div>

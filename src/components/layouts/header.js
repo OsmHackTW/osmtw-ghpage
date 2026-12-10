@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { uriComponents } from "../navData";
-import { ExtLinkIcon } from "../util";
+import { uriComponents } from "../../data/navData";
+import { SmartLink } from "../util";
 
 const logo = "/assets/images/logo.png";
 
@@ -70,13 +70,13 @@ export default function Header() {
               </span>
             </Link>
             <div className="flex items-center gap-4">
-              <a
+              <SmartLink
+                isExternal
                 href="https://osm.org/"
                 className="hidden md:inline-flex xl:hidden px-3 py-2 rounded-full font-semibold tracking-wide bg-warabi-600 hover:bg-warabi-700 text-white outline-hidden focus:outline-hidden"
               >
                 OSM.org
-                <ExtLinkIcon />
-              </a>
+              </SmartLink>
               <button
                 type="button"
                 className="p-2 border border-slate-700 rounded xl:hidden"
@@ -113,13 +113,13 @@ export default function Header() {
               id="site-nav"
               className={`${isExpanded ? "block" : "hidden"} py-4 xl:flex xl:items-center xl:justify-end w-full`}
             >
-              <a
+              <SmartLink
+                isExternal
                 href="https://osm.org/"
                 className="hidden xl:inline-flex xl:order-last mr-4 px-3 py-2 xl:ml-4 rounded-full font-semibold tracking-wide bg-warabi-600 hover:bg-warabi-700 text-white outline-hidden focus:outline-hidden"
               >
                 OSM.org
-                <ExtLinkIcon />
-              </a>
+              </SmartLink>
               {uriComponents.headerLink.map((link) => (
                 <Link
                   className="block mt-4 no-underline xl:inline-block xl:mt-0 xl:ml-6"

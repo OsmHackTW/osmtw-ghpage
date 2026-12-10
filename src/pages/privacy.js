@@ -1,6 +1,7 @@
 import React from "react";
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
+import { SmartLink } from "../components/util";
 import { LegalPageTitle } from "../components/legal";
 
 const lastModified = "2026-04-16";
@@ -109,14 +110,13 @@ const PrivacyPage = () => (
                   article.paragraphs.map((p, j) => (
                     <p key={j} className={j > 0 ? "mt-4" : ""}>
                       {p.text}
-                      <a
+                      <SmartLink
+                        isExternal
                         className="text--warabi break-all"
                         href={p.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                       >
                         {p.href}
-                      </a>
+                      </SmartLink>
                     </p>
                   ))
                 ) : (

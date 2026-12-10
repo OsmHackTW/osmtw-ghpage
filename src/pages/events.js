@@ -2,13 +2,10 @@ import React, { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import useSWR from "swr";
 import Layout from "../components/layouts/layout";
-import { ExtLinkIcon } from "../components/util";
+import { ExtLinkIcon, SmartLink, externalLinkProps } from "../components/util";
 import PageMeta from "../components/metadata";
 import PageHero from "../components/pageHero";
 import HeaderAligned from "../components/headerAligned";
-
-const EVENTS_BACKDROP =
-  "image-set(url('/assets/images/events-backdrop.webp') type('image/webp'), url('/assets/images/events-backdrop.png') type('image/png'))";
 
 const EventPage = () => (
   <Layout>
@@ -17,7 +14,7 @@ const EventPage = () => (
       title="近期活動 Upcoming Events"
     />
     <PageHero
-      backdrop={EVENTS_BACKDROP}
+      backdropClassName="osmtw-page-hero-events"
       eyebrow="Upcoming Events"
       title="近期活動"
       description="聚會、工作坊、地圖松及年會，新手老鳥都歡迎。有地圖、GIS 或開放資料活動要分享？在 OSMCal 上登錄，召集各路圖客！"
@@ -39,15 +36,13 @@ const EventPage = () => (
           <h2 id="events-title" className="text-3xl font-black">
             活動列表
           </h2>
-          <a
+          <SmartLink
+            isExternal
             href="https://osmcal.org/?in=TW"
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-sm text-slate-600 underline underline-offset-2 hover:text-warabi-600 dark:text-neutral-400 dark:hover:text-warabi-200"
           >
             OSMCal 即時資料· Live from OSMCal
-            <ExtLinkIcon />
-          </a>
+          </SmartLink>
         </div>
         <OsmCalEvent />
       </section>
@@ -156,6 +151,7 @@ const EventCard = ({ event, now }) => (
   <li className="flex flex-row mb-4">
     <a
       href={event.url}
+      {...externalLinkProps}
       className="cursor-pointer border-slate-200 text-slate-700 hover:bg-slate-50 shadow border select-none bg-white rounded-md flex flex-1 items-center p-4 dark:bg-neutral-800 dark:text-neutral-200 dark:hover:bg-neutral-700"
     >
       <div className="flex-1 pl-1 md:mr-16">
@@ -249,18 +245,11 @@ const SkeletonCard = ({ widths }) => (
     <span className="flex flex-col gap-2.5 flex-1 min-w-0 p-1">
       {/* name, date, venue, area: mirrors the four lines of an OSMCal event card */}
       <span
-        className="osmtw-skeleton block h-[22px] rounded-md"
-        style={{ width: widths[0] }}
+        className={`osmtw-skeleton block h-[22px] rounded-md ${widths[0]}`}
       />
       <span className="osmtw-skeleton block h-[18px] w-[28%] rounded-md" />
-      <span
-        className="osmtw-skeleton block h-3.5 rounded-md"
-        style={{ width: widths[1] }}
-      />
-      <span
-        className="osmtw-skeleton block h-3.5 rounded-md"
-        style={{ width: widths[2] }}
-      />
+      <span className={`osmtw-skeleton block h-3.5 rounded-md ${widths[1]}`} />
+      <span className={`osmtw-skeleton block h-3.5 rounded-md ${widths[2]}`} />
     </span>
     <span className="osmtw-skeleton block w-[84px] h-[30px] rounded-full" />
   </li>
@@ -328,17 +317,17 @@ const EventsLoading = () => (
   </>
 );
 
-// [name, venue, area] line widths; the date line is fixed.
+// [name, venue, area] line width classes (not inline style: production CSP is style-src 'self'); the date line is fixed.
 const SKELETON_WIDTHS = [
-  ["55%", "30%", "40%"],
-  ["42%", "24%", "34%"],
-  ["48%", "28%", "38%"],
-  ["38%", "26%", "44%"],
-  ["66%", "22%", "36%"],
-  ["52%", "20%", "46%"],
-  ["35%", "32%", "38%"],
-  ["58%", "27%", "33%"],
-  ["62%", "25%", "48%"],
+  ["w-[55%]", "w-[30%]", "w-[40%]"],
+  ["w-[42%]", "w-[24%]", "w-[34%]"],
+  ["w-[48%]", "w-[28%]", "w-[38%]"],
+  ["w-[38%]", "w-[26%]", "w-[44%]"],
+  ["w-[66%]", "w-[22%]", "w-[36%]"],
+  ["w-[52%]", "w-[20%]", "w-[46%]"],
+  ["w-[35%]", "w-[32%]", "w-[38%]"],
+  ["w-[58%]", "w-[27%]", "w-[33%]"],
+  ["w-[62%]", "w-[25%]", "w-[48%]"],
 ];
 const SKELETON_COUNT = 5;
 

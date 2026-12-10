@@ -1,9 +1,8 @@
 import React from "react";
-import Link from "next/link";
 
 import Layout from "../components/layouts/layout";
 import PageMeta from "../components/metadata";
-import { ExtLinkIcon } from "../components/util";
+import { SmartLink } from "../components/util";
 
 const lastModified = "2021-03-14";
 
@@ -207,39 +206,34 @@ const CocPage = () => (
           <p className="text-sm">
             This document, The (Draft) OpenStreetMap Code of Conduct, is based
             on the{" "}
-            <Link
+            <SmartLink
+              isExternal
               href="https://www.ubuntu.com/community/conduct"
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline"
             >
-              Ubuntu Code of Conduct <ExtLinkIcon />
-            </Link>{" "}
+              Ubuntu Code of Conduct
+            </SmartLink>{" "}
             and is licensed under the{" "}
-            <Link
+            <SmartLink
+              isExternal
               href="https://creativecommons.org/licenses/by-sa/3.0/"
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline"
             >
               Creative Commons Attribution-Share Alike 3.0 license
-              <ExtLinkIcon />
-            </Link>
+            </SmartLink>
             .
           </p>
         </div>
         <div>
           <p className="text--muted-xs">
             原始文件：
-            <Link
+            <SmartLink
+              isExternal
               href="https://hackmd.io/1tSwa6nlQxKdpKQ3CHpQ3g"
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline"
             >
               https://hackmd.io/1tSwa6nlQxKdpKQ3CHpQ3g
-              <ExtLinkIcon />
-            </Link>
+            </SmartLink>
           </p>
         </div>
       </div>
