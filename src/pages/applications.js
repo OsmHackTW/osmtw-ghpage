@@ -116,6 +116,7 @@ const listOfApps = [
               "panoramax-tw",
               "osmcha",
               "osmose",
+              "resultmaps-notes",
               "taginfo",
             ],
           },

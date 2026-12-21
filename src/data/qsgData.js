@@ -203,6 +203,10 @@ const sections = [
         desc: "自動檢查地圖錯誤，列出待修清單。",
       },
       {
+        app: "resultmaps-notes",
+        desc: "協助解決台灣各地的地圖備註。",
+      },
+      {
         app: "taginfo",
         desc: "查看各種標籤的使用量，幫你選擇常見的標籤。",
       },

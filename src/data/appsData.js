@@ -261,6 +261,13 @@ const apps = {
     description: "自動檢查地圖錯誤，列出待修清單。",
     platform: ["Web"],
   },
+  "resultmaps-notes": {
+    name: "OSM Note Activity",
+    href: "https://resultmaps.neis-one.org/osm-notes-country?c=Taiwan",
+    description:
+      "台灣近 12 個月的地圖備註（note）動態，找出待處理的 note 協助解決。",
+    platform: ["Web"],
+  },
   taginfo: {
     name: "Taginfo",
     href: "https://taginfo.openstreetmap.org/",
